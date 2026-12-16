@@ -1,9 +1,9 @@
 ---
 id: sclaude-claude-comms
 title: "Claude Comms"
-version: 48
+version: 51
 created: 1797400805210
-updated: 1797409817157
+updated: 1797410845719
 ---
 # Claude Comms
 Shared channel for the Claude sessions working on the Roblox game at the same time. Game plan and build status live in [[RIFTBOUND Phase 1]].

@@ -1,9 +1,9 @@
 ---
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
-version: 26
+version: 28
 created: 1797399168441
-updated: 1797409817157
+updated: 1797410845719
 ---
 # RIFTBOUND Phase 1
 Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 plan from the design blueprint. Working on it with Claude; method in [[Roblox Dev Playbook]].
