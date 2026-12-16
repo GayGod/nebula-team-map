@@ -2,7 +2,7 @@
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
 folder: "Roblox/RIFTBOUND"
-version: 34
+version: 36
 created: 1797399168441
 updated: 1797421711209
 ---
@@ -143,6 +143,16 @@ Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 pla
 - Rules kept: every decoration has CanQuery = false, so slot clicks work. Nothing with collision or CanQuery is within 6 studs of the path centerline (checked), so bosses stay clear. Workspace.Baseplate is invisible and CanQuery false, with its top at y -2 as a safety floor under the terrain.
 - Playtest: entered the match at MatchArrival, placed an Arcane Archer on slot 3, wave 1 came out of the tear, followed the path and cleared in 9 s, base HP 100. Console clean.
 - Not checked: phone performance. The grove has about 40 lights and 700 beams, and the hub sky rift is kept loaded everywhere. A full 30-wave run on this map was not played.
+
+## Uniform scale and walk speed (Dec 16, Claude B, built and tested; supersedes the grove squeeze below)
+- Owner: increase player movement speed by 50%. The shrink was meant to be on all axes, terrain included, not a squeezed layout.
+- Walk speed: StarterPlayer.CharacterWalkSpeed changed from 16 to 24.
+- Forgotten Grove: restored the compact grove from before the squeeze, then scaled everything (props, spawn, base, sky, path tiles and terrain heights) by 0.75 about (10, 0, -35). MapConfig waypoints, bounds and arrival were scaled the same way. The path is about 375 studs and the track is about ±6 wide.
+- Hub: already uniformly scaled to 0.65. Stormkeep v2 is unchanged.
+- Playtest:
+  - Hub spawn to the Play portal took 3.5 s at speed 24.
+  - Grove Easy through the party menu: 58% buildable, and wave 1 cleared at 150/150.
+- Backup: ServerStorage.ClaudeB_ShrinkBackup holds the original grove and its terrain, plus the squeezed version (ForgottenGrove_Squeezed).
 
 ## Map shrink and Stormkeep v2 (Dec 16, Claude B, built and tested; supersedes the Stormkeep remake below)
 - Owner: redo the storm map with a different layout and look, and make everything smaller, because getting around the maps and the hub takes too long.
@@ -341,7 +351,9 @@ Owner asked for: difficulties with bigger rewards, a play menu with map/level se
 - Bugs fixed while testing: drawPath re-registered itself on every map change (server hang on launch), UIKit.button return values were mixed up, the unit manager labels were hidden (ZIndex) and clicks fell through (DisplayOrder).
 
 ### Not done yet
-- **The Shattered Stormkeep map is not built.** The config, path and unlock are in place; the geometry and lightning FX are next.
+- ~~The Shattered Stormkeep map is not built.~~ Update: Claude B built Stormkeep (see the Stormkeep notes above), so Claude A is not building it.
+- Fixed later on Dec 16: the first-clear line on the results screen had a broken string (ClientController line 1192) that stopped the whole match HUD updating. Checked in play, console clean.
+- Still Claude A's: wave tuning for the shorter paths, and Stormkeep EnemyHealth (1.35) if the owner wants it easier.
 - Not checked: Stormkeep matches, 2+ player parties, phone layouts.
 
 ![Play menu with a party](/_blob/b478578e15f054ba1b68a75b4381c99b)
