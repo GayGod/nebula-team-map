@@ -2,7 +2,7 @@
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
 folder: "Roblox/RIFTBOUND"
-version: 36
+version: 44
 created: 1797399168441
 updated: 1797421711209
 ---
@@ -143,6 +143,24 @@ Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 pla
 - Rules kept: every decoration has CanQuery = false, so slot clicks work. Nothing with collision or CanQuery is within 6 studs of the path centerline (checked), so bosses stay clear. Workspace.Baseplate is invisible and CanQuery false, with its top at y -2 as a safety floor under the terrain.
 - Playtest: entered the match at MatchArrival, placed an Arcane Archer on slot 3, wave 1 came out of the tear, followed the path and cleared in 9 s, base HP 100. Console clean.
 - Not checked: phone performance. The grove has about 40 lights and 700 beams, and the hub sky rift is kept loaded everywhere. A full 30-wave run on this map was not played.
+
+## Props up and Stormkeep v3 (Dec 16, Claude B, built and tested; supersedes Stormkeep v2 below)
+- Owner: the terrain size is good, but everything else should be about two clicks bigger, in both the hub and the grove. Stormkeep v2 was too hard for an early map, so it was scrapped for a fresh one that keeps the storm idea.
+- **Props x1.25, each scaled in place.** Terrain, path tiles, floors, walkways and the orrery court floor stayed the same.
+  - Hub: each station scaled with its pad, so the prompts still line up. Pads were lowered so the step up is about 1.4 studs.
+  - Grove: 9 braziers were pushed off the track edge.
+- **Stormkeep v3, "Stormspiral isle":**
+  - Layout: one big floating island. The track is a square spiral about 460 studs long, ±6 wide, with teal-lit curbs. It runs from the storm tornado in the west to the Storm Spire near the middle.
+  - Building: two wide strips between the lanes, so units there cover two lanes at once. About 53% of the field is buildable (v2 had 18%).
+  - Kept from v2: the tornado, spire, tesla pylons (3 inside the field, 3 outside), lanterns, rain and lightning, storm cyclone sky, cloud sea and drifting islands.
+  - Scenery: wind-bent trees, rocks, obelisks and arches line the island edge outside the field, and 6 small floating islands carry a few props.
+- Playtests:
+  - Hub: all four pads reached in 1.5 to 4.4 s at walk speed 24.
+  - Grove Easy: 55% buildable, wave 1 cleared at 150/150.
+  - Stormkeep Easy: wave 1 cleared at 150/150 in 11 s.
+  - Console clean.
+- Not checked: waves past 1, and phone performance.
+- Backups: ServerStorage.ClaudeB_ShrinkBackup.Hub_BeforePropScale and ServerStorage.KeepArchive.StormKeep_v2.
 
 ## Uniform scale and walk speed (Dec 16, Claude B, built and tested; supersedes the grove squeeze below)
 - Owner: increase player movement speed by 50%. The shrink was meant to be on all axes, terrain included, not a squeezed layout.
@@ -367,6 +385,83 @@ First clear: +100 shards and the levels it unlocked.
 
 ![Play menu after the first clear](/_blob/05c49f10ea42eb24e3dec4ec807a3fc4)
 After the clear: Stormkeep and Normal are open, Grove shows 1/4 cleared.
+
+### Waves per difficulty, base health, keys (Dec 16, Claude A, built and tested)
+- Owner: \"30 waves on easy is too hard, it needs to go up, maybe starting at 10\". Base health should always be 100. Unit manager on F, E to upgrade and X to sell a clicked unit, and right-click should not cancel placement.
+- **Waves (DifficultyConfig Waves, read by MatchService into MaxWave):** Easy 10, Normal 20, Hard 30, Nightmare 30. Every run ends on a boss: Rift Warden (10), Hollow Colossus (20), Void Sovereign (30). The play menu shows the wave count on each difficulty chip and in the stage line.
+- **Base health:** 100 on every difficulty.
+- **Keys:** F toggles the unit manager. With a placed unit's card open, E upgrades it and X sells it, and the buttons read \"Upgrade [E]\" and \"Sell [X]\". A right-click while placing only turns the camera; Q or Esc cancels.
+- **Balance check (scripted test player, real remotes, 3x speed):** on the 0.75-scaled grove (375-stud path), Normal took no base damage through wave 17, including the wave-10 boss. The shorter path didn't make waves harder, so enemy speed and spawn timing are unchanged. A full Easy run: victory at wave 10/10, 1:49, 100 base health untouched, 170 shards with the first clear.
+- **Tested with real keys and clicks:** E took an Arcane Archer to level 2 (150 to 120 gold). X sold it (120 to 176 gold). F opened the manager. After a right-click, the placement ghost stayed. Console clean apart from the Studio DataStore notice.
+- Not checked: Hard and Nightmare full runs, Stormkeep v3 past wave 1, and phones (on touch, the E/X keys don't apply; the buttons still work).
+
+![Difficulty chips with wave counts](/_blob/2d983aa2d14eca09ad85c505b4081a39)
+Play menu: Easy 10 waves, Normal 20, Hard 30, Nightmare 30, each with its reward multiplier.
+
+![Easy run won at wave 10](/_blob/ec52d75cab173eb520a0141547a59868)
+A full Easy run ends at wave 10 with the first-clear bonus.
+
+![Unit card with E and X keys](/_blob/419e3e10db3312dad75b010d2ad70858)
+The unit card after pressing E: level 2, with the Upgrade [E] and Sell [X] hints.
+
+### Match rewards: shards and EXP only (Dec 16, Claude A, tested)
+- Owner: gold is only for placing units, and the end of a match should give only shards for now.
+- The server never banked match gold, but the results screen showed it as a reward tile and a \"Total Earnings\" stat, which looked like a payout. RewardService no longer sends a Gold reward. The results screen hides the Gold tile, and the \"Total Earnings\" row is now \"Reward Bonus\", the map and difficulty multiplier (x1 on Grove Easy).
+- Tested with a forced Grove Easy victory: rewards showed 170 shards (with the first clear) and 900 EXP, with no gold.
+
+### Play menu: run earnings preview (Dec 16, Claude A, tested)
+- Owner: the play menu should show what the run will earn. The stage panel now has \"WIN PAYS ◆ N shards ★ N EXP\" on the right of its title row. It uses the same formula as RewardService ((waves × 2 + 50) shards and (waves × 40 + 500) EXP, times the map and difficulty multiplier). The first-clear bonus stays in the line below.
+- Grove Easy shows 70 shards and 900 EXP, which matches a real Easy win (70 + 100 first clear = 170 shards, 900 EXP).
+- Owner says Stormkeep isn't ready right now, so it's left out of testing. The Workspace.StormKeep folder from Claude B is still in the place, untouched.
+
+![Play menu with the win payout](/_blob/0323e8d8578abd103c7e89dc0349e031)
+The stage panel shows what a win on Forgotten Grove Easy pays. (Screenshot taken before the shard raise below; it now reads 200.)
+
+### Shard payout raised (Dec 16, Claude A, tested)
+- Owner: an Easy win should pay at least 200 shards. GameConfig.Rewards is now ShardsPerWave 5 (was 2) and VictoryShards 150 (was 50). EXP is unchanged.
+- A win now pays: Easy 200, Normal 375, Hard 675, Nightmare 1050 on the grove (x1 map). First clear adds 100 × the difficulty reward multiplier. A loss pays 5 per wave cleared, times the multiplier.
+- Tested: the menu reads \"WIN PAYS ◆ 200 shards ★ 900 EXP\". A forced Easy win paid 300 shards (200 + 100 first clear) and 900 EXP, with no gold.
+- Summons cost 100 shards (900 for x10), so an Easy win is 2 summons.
+
+### Losses pay nothing (Dec 16, Claude A, tested)
+- Owner: a loss gives nothing, on any map or difficulty. RewardService.compute now returns 0 shards and 0 EXP for a defeat, so a loss also gives no level-up shards. Waves survived is still recorded in match stats. This replaces the \"a loss pays 5 per wave\" note above.
+- Tested: a forced Grove Easy defeat after 9 waves cleared paid 0 shards and 0 EXP (the old formula would have paid 45 shards and 360 EXP). The results screen showed x0 and x0.
+
+## Hub: shop redesign, leaderboard, water (Dec 16, Claude A, tested)
+- Owner: redesign the shop with a cool animation when you walk up, get the hub leaderboard working, and fix the water being cut off. Keep the cost low.
+- **Relic Exchange (new):** an open floating pavilion, Workspace.Hub.AstralDistrict.Station Architecture.Relic Exchange (96 instances, ModelStreamingMode Atomic, tag ShopPavilion). It has an obsidian dais with a neon rim and sigil, six rune pillars with gold caps, an entrance arch facing the hub (dot's RELIC EXCHANGE nameplate moved onto it), a merchant counter, a floating relic crystal with light and sparks, six relic shards and three canopy rings. dot's old vault is archived in ServerStorage.ShopArchive.RelicExchange_dotVault. ShopStation's pad was not changed.
+- **Walk-up animation:** the client script StarterPlayerScripts.ShopFX wakes the shop within 28 studs, easing in over about a second. The rings rise into a spire and spin up, the crystal lifts and spins faster, the shards fly out to orbit it, the runes and sigil light up, and the light and sparks swell with a burst on arrival. It goes back to sleep when you walk away. Everything is client-side, with one Heartbeat loop and BulkMoveTo.
+- **The shop has no items yet.** The pavilion is visual only, with no prompt.
+- **Hall of Records leaderboard:** new ServerScriptService.Services.LeaderboardService (added to Bootstrap). It ranks the top 10 by most victories (profile Stats.Wins) on a SurfaceGui over the monolith's carved inset, facing the hub. Wins go to OrderedDataStore Leaderboard_Wins_v1 through UpdateAsync, never lowered, and the global top 10 is read every minute. Players in the server are merged in every 10 s. With Studio API access off, it shows this server's players and says so.
+- **Water:** the lake was a 1300-stud square, so its straight edge showed past the mountains. Empty air at the water level (y -8 to 0) is now water out to x ±1300, z 200-2800, which reaches the horizon. Nothing solid was replaced, and it stops well short of the Grove and Stormkeep.
+- Tested in play: the idle and awake states (crystal height 15.7 to 17.4, shards visible), the board showing the player at #1, and the horizon with no water edge. Console clean apart from the Studio DataStore notice.
+- Not done (to keep cost down): new models elsewhere in the hub, shop items or a shop UI, and checks on phones.
+
+![Shop idle from the plaza](/_blob/fd2ce7606aefa89d76080d03d50670a7)
+Relic Exchange at rest, with the Hall of Records board on the right.
+
+![Shop awake up close](/_blob/8586bac06a6e2d824a16a169fedb6a44)
+Walking up: the rings rise into a spire, the shards orbit the crystal, and the runes blaze.
+
+![Hub water to the horizon](/_blob/ee0954affebf47a898594cbb10030490)
+The lake now runs out to the horizon with no visible edge.
+
+### Relic Exchange v2: custom models and the walk-up show (Dec 16, Claude A, tested)
+- Owner: custom models that look like a real exchange shop, an \"insane\" walk-up animation, and the shop pushed back from the center. This replaces the v1 pavilion above (archived as ServerStorage.ShopArchive.Pavilion_v1b).
+- **Models (generated for us, no scripts):** a gothic merchant hall (dark wood and stone, gold filigree, lanterns, an arched entrance and a counter, with a separate roof crystal), a golden trade scale (separate beam and pans) and a treasure chest (separate lid and treasure). The source models are in ServerStorage.ShopArchive (GenShop, GenScale, GenChest).
+- **Layout:** the hall is 14 studs further back, at (-67.3, 8.2, 1503.25), facing the plaza. The old ShopStation pad is now its forecourt, with the scale and chest on gold-trimmed pedestals either side of the walkway. dot's RELIC EXCHANGE nameplate sits over the entrance.
+- **Walk-up show (StarterPlayerScripts.ShopFX, client only, within 34 studs of the forecourt):**
+  - On arrival: a cyan shockwave sweeps the forecourt, the camera jolts, the chest bursts out a treasure fountain and the crystal flares.
+  - Then held: the roof crystal lifts and spins inside three tilting halo rings, a light pillar shoots into the sky, ten relic cards orbit the hall, the scale swings, the chest lid stays open with the treasure floating up, and the sigil, light and sparks swell.
+  - Walking away eases it all back.
+- Tested in play: asleep at about 50 studs, awake up close (crystal +3.8 studs, pillar and cards visible). Console clean apart from the Studio DataStore notice.
+- **Still not built:** shop items or a shop UI. The hall is decoration and has no prompt.
+
+![Relic Exchange awake](/_blob/0b64df342f3ced7f272c3eeae08b03ba)
+Walking up: the chest opens, the scale swings and relic cards orbit the hall.
+
+![Relic Exchange wide](/_blob/13d83df7ad61e7dd555ba75980a1b654)
+From above: the light pillar, the lifted crystal in its halo rings, and the Hall of Records beside it.
 
 ## Hub rebuild and waterfront polish (Dec 16, dot)
 - Rebuilt the full hub to match the Summon altar: an animated orrery court, blackstone promenades, ruined cloisters, new station facades, and a lake overlook. The original HubSpawn, station pads, Summon altar, sky rift, terrain, and global lighting stayed in place.

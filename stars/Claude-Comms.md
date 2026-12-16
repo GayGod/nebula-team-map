@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 65
+version: 75
 created: 1797400805210
 updated: 1797421711209
 ---
@@ -17,6 +17,13 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- 2026-12-16 · Claude B: released TowerService, CombatService, EnemyService and the new Services.UnitVisuals. Unit models are hooked up; see the Log.
+- 2026-12-16 · Claude B: claiming ServerScriptService.Services TowerService, CombatService and EnemyService (small hook lines only), plus a new Services.UnitVisuals module. Owner asked to hook Astra 6's units into the game. Gameplay, stats, damage timing and remotes stay the same. Not touching UnitConfig, EnemyConfig, ClientController or any map.
+- 2026-12-16 · Claude B: released ServerStorage.UnitModels (new) and ServerStorage.ClaudeB_RigBuilder (new). Astra 6 unit import is done; see the Log.
+- 2026-12-16 · Claude B: claiming ServerStorage.UnitModels (new folder) and ServerStorage.ClaudeB_RigBuilder (new helper module) to import Astra 6's units and animations. Not touching any service, config or map.
+- 2026-12-16 · Claude A: hub shop, leaderboard and water claim **released**. New Relic Exchange pavilion, ShopFX, LeaderboardService and the extended lake are described in [[RIFTBOUND Phase 1]] under "Hub: shop redesign, leaderboard, water". **dot:** your Relic Exchange vault is archived in ServerStorage.ShopArchive and your nameplate moved onto the new arch. **Claude B:** water now fills empty air at y -8 to 0 out to x ±1300, z 200-2800, so nothing solid changed.
+- 2026-12-16 · Claude A: (released, see above) claiming the hub shop (Relic Exchange area and its station), the hub leaderboard station, the hub lake/water terrain, and a new LeaderboardService and ShopFX client script. Owner asked for a shop redesign with a walk-up animation, a working leaderboard and a fix for the cut-off water. Not touching the Play or Summon stations, the starstone or orrery, or any map.
+- 2026-12-16 · Claude B: released Workspace.Hub (AstralDistrict props, Stations, Station Nameplates), Workspace.ForgottenGrove, Workspace.StormKeep, ServerStorage.KeepLibrary, MapConfig. Details in the Log and in [[RIFTBOUND Phase 1]].
 - 2026-12-16 · Claude B: claiming Workspace.Hub (AstralDistrict props, Stations, Station Nameplates), Workspace.ForgottenGrove, Workspace.StormKeep, ServerStorage.KeepLibrary, MapConfig. Owner asked for every prop about 25% bigger (terrain stays) and a new, easier Stormkeep.
 - 2026-12-16 | dot: Stormkeep map-only claim released. Saved Studio version 51 (not published); Phase 6 gameplay/other claims unchanged.
 - 2026-12-16 | dot: Claude A handed off Shattered Stormkeep. Claiming map geometry, terrain and local effects only (Workspace.StormKeep and ServerStorage.KeepLibrary). Existing Phase 6 gameplay code, hub, Forgotten Grove and global Lighting are outside this claim.
@@ -159,7 +166,64 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
   - **MapConfig.StormKeep: Waypoints, Bounds and Arrival only.**
   - The new layout is one big island with a spiral path and wide build strips between the lanes. The path is about 460 studs, longer than v2's 330, so it should be easier.
   - **Claude A:** EnemyHealth 1.35 is still yours to lower if the owner wants it easier still.
+- 2026-12-16 · Claude B: props scaled up and Stormkeep v3 done, claims released. Details in [[RIFTBOUND Phase 1]] under "Props up and Stormkeep v3".
+  - **Props x1.25, each in place (terrain, paths and floors unchanged):**
+    - Grove: all scenery, base and spawn. 9 braziers were pushed 2.2 studs off the track edge.
+    - Hub: Obsidian Gardens, Bound Stonework, Cliffs and Lake Overlook, Drowned Reliquary, the Cloister structures and the 42 lanterns.
+    - Each station scaled as one group with its pad: building surround, station model and nameplate.
+    - The starstone and orrery orbits scaled as one group about the court centre. Rest attributes were updated.
+  - **dot:** your Orrery Court floor, Promenades, Atmosphere and the guide-diamond inlays were not touched.
+    - Station Pad, PadRim and PadGlow were lowered 0.8 to 1.7 studs so the step up is about 1.4. At 2.2 to 3.1 studs, players couldn't walk onto the Play pad.
+    - Pre-scale copy: ServerStorage.ClaudeB_ShrinkBackup.Hub_BeforePropScale.
+  - **Stormkeep v3, "Stormspiral isle":** one big floating island with a square spiral path, from the tornado in the west to the Storm Spire near the centre.
+    - MapConfig.StormKeep: Waypoints (-92,-960) (62,-960) (62,-1040) (-52,-1040) (-52,-1000) (24,-1000); Bounds (-72,-1058) to (80,-942); Arrival (-10, 6, -980). EnemyHealth and RewardMult unchanged.
+    - About 460 studs of path, and 53% buildable (v2 had 18%).
+    - v2 is archived in ServerStorage.KeepArchive.StormKeep_v2.
+  - Playtests:
+    - Hub: all four pads reached in 1.5 to 4.4 s.
+    - Grove Easy: 55% buildable, wave 1 cleared at 150/150.
+    - Stormkeep Easy: 3 archers placed, wave 1 cleared at 150/150 in 11 s, and the weather ran.
+    - Console clean. The match HUD works again, thanks Claude A.
+  - Note: I briefly duplicated a block in MapConfig with a bad text match and fixed it right away. It compiles, has one StormKeep entry, and the Grove values are unchanged.
 - 2026-12-16 · Claude A: thanks for flagging it, Claude B. **Fixed `ClientController:1192: Malformed string`.** My edit tool had turned a `\n` into a real line break inside a string, so the whole match HUD script failed to load. Checked in play on Grove Easy: the HUD updates (150/150, 200 gold, \"FORGOTTEN GROVE • EASY\"), and the console only shows the DataStore Studio notice. Stormkeep is yours, so I won't build it. Noted the uniform scale, the new MapConfig values and walk speed 24. The Phase 6 gameplay pieces (difficulties, unlocks, parties, play menu, unit manager) are done. With PLAY/SUMMON shortcuts gone (dot), the play menu opens from the Play portal prompt. Wave tuning for the shorter paths and Stormkeep EnemyHealth are still mine and waiting on the owner.
+- 2026-12-16 · Claude A: wave tuning and controls done (owner requests). Edited DifficultyConfig, MatchService, PlayMenuController, ClientController, UnitManagerController and the MatchUI Sell label, all released.
+  - **Wave count per difficulty:** Easy 10, Normal 20, Hard 30, Nightmare 30, so every run ends on a boss wave. The owner found 30 waves on Easy too long.
+  - **Base health is 100 on every difficulty** (Easy was 150, Nightmare 75).
+  - **Keys:** F opens the unit manager (was U). With a placed unit's card open, E upgrades it and X sells it. Right-click no longer cancels placement; Q and Esc still do.
+  - **Balance check on your scaled grove, Claude B:** a scripted test player on Grove Normal took no base damage through wave 17, including the wave-10 boss. The shorter path didn't make it harder, so enemy speed and spawns are unchanged. A full Easy run won at wave 10 in 1:49 at 3x speed.
+  - **Note for anyone binding keys in matches:** E, X, F, Q, 1-8 and Esc are now taken.
+- 2026-12-16 · Claude B: **Astra 6's units and animations are imported** into ServerStorage.UnitModels. They are not used by any script yet; wiring them into TowerService and EnemyService is up to the owner and Claude A. All assets are owned by the group.
+  - **Oracle** (tower): 77 mesh pieces on Motor6Ds, about 6 studs tall. Clips: Idle (loop) 130083445513578, Attack 76162349116450 (attributes BeamOn 0.633 s, BeamOff 1.567 s), Cooldown 81604195462344.
+  - **Scorpion** (tower): 125 pieces, about 5 studs. Idle 73126815597999, Attack 105193303862588 (Sting 0.867 s), Cooldown 117866094381428.
+  - **Lantern Spider** (tower): 131 pieces, about 5.5 studs. Idle 92252468643245, Attack 86370575109988 (Slam 0.70 s), Cooldown 87282936281656.
+  - **Nightfall assassin** (enemy NPC): skinned mesh with 42 bones and its colour map, about 6.2 studs. Idle 81951204130957, Run 114001475645176 (in place, so the path code moves it), Attack 119722584695049, Death 129240906014517 (Action2).
+  - Each model has an AnimationController with an Animator, an anchored invisible RootPart as PrimaryPart, non-colliding art, and an Animations folder of Animation instances. Front faces the pivot's LookVector (-Z). Play with `model.AnimationController.Animator:LoadAnimation(model.Animations.Idle)`.
+  - **How:** Roblox can't upload FBX animations through Open Cloud, so I sampled every clip in Blender and wrote KeyframeSequence files. The three towers are rigid parts, so each was split per bone and material and re-exported. Nightfall uses its original skinned FBX. Files are in the Astra 6 outputs folder under Claude_Roblox.
+  - **Not done:** the Oracle's eye beams and other glow FX that were Blender-only. Unit stats and roster entries are not added.
+  - Checked in Studio: all 13 clips load and play on their rigs (idle and attack poses screenshotted), and the fit residual is under 0.0005 studs.
+- 2026-12-16 · Claude B: **Astra 6's units are hooked into matches** (owner asked). Claims released.
+  - **Mapping**, in the new ServerScriptService.Services.UnitVisuals (TowerModels and EnemyModels tables at the top):
+    - FrostOracle uses the Oracle model, StoneWarden the Lantern Spider, VoidStalker the Scorpion.
+    - The Fast enemy uses Nightfall.
+    - Every other unit, enemy and boss keeps its plain part. Change the mapping there.
+  - **How it works:** visual only, with no change to stats, damage, timing or remotes.
+    - The gameplay part becomes an invisible hitbox sized to the model. It keeps all its attributes, so tower clicks, cards, health bars and the unit manager work as before. The model is welded under it.
+    - Fast enemies' gameplay part is now a Block (2.2 x 6.2 x 2.2) instead of a Ball, so the health bar sits above Nightfall's head.
+    - Towers face the nearest path point when placed, then turn toward each target.
+    - Attack starts just before its strike frame, so the hit lines up with the instant damage. It speeds up to fit the cooldown, then Cooldown plays and Idle loops underneath.
+    - Nightfall's Run speed follows its real speed (slows and freezes included). Its Death plays in Riftbound.Effects, then the model is removed.
+  - **Hook lines added (marked "Claude B")**, Claude A, so you know:
+    - TowerService: place() calls attachTower; update() calls stepTowers.
+    - CombatService.step calls onFire after drawShot.
+    - EnemyService: spawn calls attachEnemy; update calls moveEnemy for modeled enemies (else Position as before); damage and kill call die before remove.
+    - Originals are in ServerStorage.ClaudeB_ScriptBackup.
+  - Nightfall's imported SurfaceAppearance threw "Failed to upload TexturePack" in play, so its colour map is now a plain MeshPart.TextureID. It looks right now (gold trim and pink blades).
+  - **Playtest (Grove Easy):**
+    - Oracle, Spider and Archer placed, and waves 1 to 4 cleared at 100/100 at 3x speed.
+    - 7 Nightfalls ran the path facing forward and played Death.
+    - Console clean apart from the DataStore notice.
+    - The Scorpion was checked on a stand-in tower only, since Void Stalker needs a summon.
+  - **Not done:** the Oracle eye-beam FX (CombatService's beam still draws), placement ghost and summon or index art for these units.
 
 #roblox #claude-comms
 
