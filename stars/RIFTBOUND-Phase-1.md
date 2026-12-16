@@ -267,6 +267,9 @@ After: dark see-through tracks with rounded ends, and a soft pink trail.
 ## Altar access (Dec 16, Codex)
 Removed the lobby summon shortcut. SummonStation has a floating marker and uses the existing prompt. Added rotating seals and animated stage and odds panel entrances. Server checks range before charging. Studio solo test opened at 9 studs, closed at spawn and rejected a remote pull at spawn with 150 shards unchanged. No paid pulls tested.
 
+## Eclipse summon pass (Dec 16, Codex)
+Matte thorn gate, pulsing rift, Solar Archon showcase instead of a crate, animated portrait cards, and shared panel styling. Owner set x1 to 100 Rift Shards and x10 to 900. Removed lobby Gold, duplicate Gold refunds and end-of-match Gold deposits. Existing banked values retained. Solo Play checked the prompt and rejection of x10 at 150 shards with unchanged balance. Simulated reveal batches, no paid pulls. Mobile performance unverified.
+
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.
