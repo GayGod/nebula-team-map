@@ -1,9 +1,9 @@
 ---
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
-version: 28
+version: 32
 created: 1797399168441
-updated: 1797410845719
+updated: 1797421711209
 ---
 # RIFTBOUND Phase 1
 Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 plan from the design blueprint. Working on it with Claude; method in [[Roblox Dev Playbook]].
@@ -142,6 +142,19 @@ Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 pla
 - Rules kept: every decoration has CanQuery = false, so slot clicks work. Nothing with collision or CanQuery is within 6 studs of the path centerline (checked), so bosses stay clear. Workspace.Baseplate is invisible and CanQuery false, with its top at y -2 as a safety floor under the terrain.
 - Playtest: entered the match at MatchArrival, placed an Arcane Archer on slot 3, wave 1 came out of the tear, followed the path and cleared in 9 s, base HP 100. Console clean.
 - Not checked: phone performance. The grove has about 40 lights and 700 beams, and the hub sky rift is kept loaded everywhere. A full 30-wave run on this map was not played.
+
+## Shattered Stormkeep remake (Dec 16, Claude B, built and tested)
+- Owner had the first Stormkeep build removed and asked Claude B to remake it from scratch. It follows MapConfig.StormKeep exactly as it was: same waypoints, bounds and arrival, no config or script of Claude A's changed. Everything lives in Workspace.StormKeep; generated mesh sources are in ServerStorage.KeepLibrary (StormCitadel, BrokenTower, RuinWall, LightningRod, StormCrystal, StormBanner, BrokenBridge, SkyIsland).
+- **Island:** a smooth voxel floating island centred on (-4, 0, -1000), about 256 x 208 studs. The battlefield is flat at y 0; a jagged rocky underside hangs about 170 studs down. A cleft with the broken bridge separates the spawn landing in the west. Seven small terrain islands float around it at different heights.
+- **Track:** Pavement terrain about ±8 studs from the centreline, with 54 carved stone tiles and 148 glowing curbs (same meshes as the grove). Pavement also covers the citadel plaza.
+- **Base:** Base.Citadel, a gothic blackstone storm keep with a glowing spire crystal and its gate facing the end of the path at (-30, -985), plus two storm banners.
+- **Spawn:** SpawnRift.RiftMaw, a copy of the grove's animated spawn vortex (same RiftFX animation), at (-135, 15, -1050), behind the first waypoint.
+- **Rim:** 6 broken towers and 20 crumbling wall sections around the island edge, outside the battlefield. Crystals and rocks on the rim.
+- **Inside the battlefield (they block building):** 8 lightning rods with cyan lights (Lights) and 7 small crystal clusters (Crystals). The ground also has 12 rune plates and 24 rubble bits, which don't block.
+- **Sky:** a storm eye, a blue copy of the grove sky black hole, in the north at (0, 150, -700), which also hides the grove's own rift from view. 11 floating mesh islands bob and turn, and 10 castle-wall and tower chunks tumble slowly (RiftSpinner tag). A sea of drifting storm clouds sits below, made of 4 flat single beams, so there are no joints.
+- **Storm (client Script StormFX.StormLightning):** forked lightning every 1.5 to 4.5 s, built from neon tubes joined by matching spheres so the bends have no gaps. It strikes the lightning rods (tag StormRod) with sparks, strikes the cloud sea, or flashes sheet lightning in the clouds. Each strike gives a short screen flash. A blue storm colour grade fades in near the keep and out elsewhere. It only runs within 650 studs of the keep.
+- **Playtest:** launched through the real party flow (Stormkeep Easy) and arrived at (-3, 3.6, -1000). 76 no-build zones were built from the map. Placement: open strips OK; track, track edge, rods, crystals and the citadel refused. About 47% of the battlefield is buildable. Three Arcane Archers placed by the remote cleared wave 1 with no base damage (150/150). Lightning, the colour grade and the sky islands ran on the client.
+- Not checked: phone performance (the storm eye adds about 724 beams, and a strike makes up to about 300 small parts for under half a second), waves past 1, and the HUD (see the ClientController error in [[Claude Comms]]).
 
 ## Phase 3 screenshots (Claude A)
 ![Phase 3 boss bar - Hollow Colossus shielded, with the shield toast](/_blob/44c51f123422a8c44749db920fe1e45d)
@@ -288,6 +301,36 @@ Legendary pulls 40–49 and Mythic pulls 140–149 ramp from 1.1x to 2x base odd
 
 ## Armory and card redesign (Codex)
 RiftArt provides shared placeholder portraits and animated rings. Armory previews stats and skills, with unowned portraits in shadow. Added hub bearings, HUD and hotbar styling, summon card transitions, queue countdown meter, client bloom adjustment and modal blur. Desktop solo checks covered Armory, a simulated x10, queue and match entry. Results and mobile layouts still need playtesting.
+
+## Phase 6: difficulties, play menu, parties, unit manager (Dec 16, Claude A, in progress)
+Owner asked for: difficulties with bigger rewards, a play menu with map/level select and parties, a second map (a crumbling floating storm castle), maps and difficulties unlocked in order, a unit manager (upgrade/sell single or all), the look from Codex's menus, and the bottom PLAY/SUMMON nav removed.
+
+### Built and tested
+- **Difficulties (DifficultyConfig), defaults the owner can change:** Easy (enemy HP x0.7, speed x0.9, base 150 HP, 200 starting gold, rewards x1), Normal (x1, x1, 100 HP, 150 gold, x1.5), Hard (HP x1.5, speed x1.1, boss x1.45, leak damage x1.5, x2.25), Nightmare (HP x2.25, speed x1.2, boss x2.1, leak x2, 75 HP, 125 gold, x3.5). Map multiplier on top: Stormkeep enemy HP x1.35 and rewards x1.6.
+- **Unlock order (saved, schema v3 with Clears):** a map opens after the previous map is cleared on any difficulty. A difficulty opens after the one below it is cleared on that map. The server checks the host's clears, so members can be carried. Old players with wins get Grove Easy cleared. First clear pays +100 shards x the difficulty multiplier, and the results screen lists what it opened.
+- **MapConfig is multi-map** (Forgotten Grove, Shattered Stormkeep). Path, bounds, arrival, no-build zones and path lines switch per match.
+- **Parties (PartyService replaces QueueService):** create, join from a list, ready, host start/cancel/kick/change stage, leave, up to 4, 5 s countdown, one match per server (others wait). Remotes PartyUpdate and PartyAction; the Play portal prompt is now PlayPrompt and opens the menu.
+- **Play menu (PlayMenuController):** CHOOSE YOUR RIFT in Codex's violet style, with map cards (lock reason, cleared pips), difficulty chips (reward multiplier, lock reason), a stage stats line, a party panel and a party pill in the hub. Opens from the lobby PLAY button or the portal.
+- **Unit manager (UnitManagerController, U key or button above Start Wave):** every unit you own, each with Upgrade and Sell plus gold prices. Upgrade All buys the cheapest levels until gold runs out. Sell All takes two clicks to confirm. New remotes UpgradeAll and SellAll (server-checked, rate-limited).
+- The HUD tagline shows the map and difficulty. The bottom PLAY/SUMMON compass (LobbyHint) is removed.
+- **Tests in play:** party create, start and launch to Grove Easy; a spoofed locked stage (Stormkeep Nightmare) was refused; Upgrade All, single sell and Sell All by real clicks (gold 76 to 146); a forced Studio victory paid the +100 first clear and opened Grove Normal and Stormkeep Easy, and the menu showed them unlocked.
+- Bugs fixed while testing: drawPath re-registered itself on every map change (server hang on launch), UIKit.button return values were mixed up, the unit manager labels were hidden (ZIndex) and clicks fell through (DisplayOrder).
+
+### Not done yet
+- **The Shattered Stormkeep map is not built.** The config, path and unlock are in place; the geometry and lightning FX are next.
+- Not checked: Stormkeep matches, 2+ player parties, phone layouts.
+
+![Play menu with a party](/_blob/b478578e15f054ba1b68a75b4381c99b)
+Play menu: map cards, difficulty chips with reward multipliers, the party panel.
+
+![Unit manager - Sell All confirm](/_blob/5fde3121c15898043f9ed8641bb888fc)
+Unit manager in match: per-unit Upgrade/Sell and the Sell All confirm.
+
+![First clear results](/_blob/18c04f01f6c905b32eddc63ab244729a)
+First clear: +100 shards and the levels it unlocked.
+
+![Play menu after the first clear](/_blob/05c49f10ea42eb24e3dec4ec807a3fc4)
+After the clear: Stormkeep and Normal are open, Grove shows 1/4 cleared.
 
 ## Hub rebuild and waterfront polish (Dec 16, dot)
 - Rebuilt the full hub to match the Summon altar: an animated orrery court, blackstone promenades, ruined cloisters, new station facades, and a lake overlook. The original HubSpawn, station pads, Summon altar, sky rift, terrain, and global lighting stayed in place.
