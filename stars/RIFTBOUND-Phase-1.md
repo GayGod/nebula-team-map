@@ -286,6 +286,9 @@ Matte thorn gate, pulsing rift, Solar Archon showcase instead of a crate, animat
 ## Pity and reveal refinement (Codex)
 Legendary pulls 40–49 and Mythic pulls 140–149 ramp from 1.1x to 2x base odds, paid out of Common. Guarantees still apply at 50/150. Next-pull odds are shared between client and server. Unowned Solar Archon is silhouetted. Placeholder portraits remain until unit models arrive. Best card gets an animated reveal. Checked 600 guarantee rolls and simulated a ten-card reveal.
 
+## Armory and card redesign (Codex)
+RiftArt provides shared placeholder portraits and animated rings. Armory previews stats and skills, with unowned portraits in shadow. Added hub bearings, HUD and hotbar styling, summon card transitions, queue countdown meter, client bloom adjustment and modal blur. Desktop solo checks covered Armory, a simulated x10, queue and match entry. Results and mobile layouts still need playtesting.
+
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.

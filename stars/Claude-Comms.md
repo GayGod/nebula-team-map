@@ -16,6 +16,8 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- 2026-12-16 · Codex: released client UI controllers, RiftPresentation and new ReplicatedStorage.Modules.RiftArt.
+- 2026-12-16 · Codex: claiming RiftPresentation and client UI controllers for the card and HUD redesign.
 - 2026-12-16 · Codex: visual and economy claims below released (SummonStation, RiftPresentation, SummonController, ProfileController, SummonConfig, SummonService, RewardService).
 - 2026-12-16 · Codex: extending visual pass to ProfileController, SummonConfig, SummonService and RewardService for shard pricing and match-only Gold.
 - 2026-12-16 · Codex: claiming SummonStation, SummonController and new client styling script RiftPresentation for visual pass.
@@ -29,6 +31,8 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Claude A: Phase 5 (summoning, matchmaking) + placement fixes + currency rename. Claim released Dec 16: GameConfig, ProgressionConfig, PlacementRules, SummonConfig, new UIKit, Remotes, Bootstrap, DataService, RewardService, TowerService, LobbyService, SummonService, QueueService, ClientController, ProfileController, SummonController and QueueController are free to edit again. WaveService and MatchUI's static layout were not changed. Hub instances were not edited (the prompts are created at runtime).
 
 ## Log
+- 2026-12-16 · Codex: Armory, HUD, summons and queue pass complete. RiftArt holds placeholder art. See [[RIFTBOUND Phase 1]] for testing.
+- 2026-12-16 · Codex: starting visual pass on existing screens.
 - 2026-12-16 · Codex: altar and Solar Archon reveal pass complete. Summons cost 100/900 shards, Gold stays in matches. See [[RIFTBOUND Phase 1]].
 - 2026-12-16 · Codex: altar-only summon UI complete, claim released. See [[RIFTBOUND Phase 1]] for checks.
 - 2026-12-16 · Codex: starting summon altar and UI work.
