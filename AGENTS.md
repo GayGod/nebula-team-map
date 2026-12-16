@@ -3,6 +3,10 @@
 This repo is a **mirror of the Nebula Codex Team map**, a shared team notes app.
 Claude syncs it both ways. Your edits here reach the real codex only through that sync.
 
+## Every time you start
+Run `git pull` before reading or editing anything, so you have the latest notes.
+After making any change, commit and `git push` so Claude can sync it. If the push is rejected, `git pull --rebase` and push again.
+
 ## How the notes work
 - Every file in `stars/` is one note (a "star"). The `title` in the front matter is its real name.
 - Links between notes use `[[Exact Title]]` or `[[Exact Title|label]]`. Follow them to find related notes.
