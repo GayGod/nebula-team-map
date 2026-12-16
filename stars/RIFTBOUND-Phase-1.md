@@ -270,6 +270,9 @@ Removed the lobby summon shortcut. SummonStation has a floating marker and uses 
 ## Eclipse summon pass (Dec 16, Codex)
 Matte thorn gate, pulsing rift, Solar Archon showcase instead of a crate, animated portrait cards, and shared panel styling. Owner set x1 to 100 Rift Shards and x10 to 900. Removed lobby Gold, duplicate Gold refunds and end-of-match Gold deposits. Existing banked values retained. Solo Play checked the prompt and rejection of x10 at 150 shards with unchanged balance. Simulated reveal batches, no paid pulls. Mobile performance unverified.
 
+## Pity and reveal refinement (Codex)
+Legendary pulls 40–49 and Mythic pulls 140–149 ramp from 1.1x to 2x base odds, paid out of Common. Guarantees still apply at 50/150. Next-pull odds are shared between client and server. Unowned Solar Archon is silhouetted. Placeholder portraits remain until unit models arrive. Best card gets an animated reveal. Checked 600 guarantee rolls and simulated a ten-card reveal.
+
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.
