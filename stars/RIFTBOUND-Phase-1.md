@@ -1,7 +1,8 @@
 ---
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
-version: 32
+folder: "Roblox/RIFTBOUND"
+version: 34
 created: 1797399168441
 updated: 1797421711209
 ---
@@ -142,6 +143,29 @@ Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 pla
 - Rules kept: every decoration has CanQuery = false, so slot clicks work. Nothing with collision or CanQuery is within 6 studs of the path centerline (checked), so bosses stay clear. Workspace.Baseplate is invisible and CanQuery false, with its top at y -2 as a safety floor under the terrain.
 - Playtest: entered the match at MatchArrival, placed an Arcane Archer on slot 3, wave 1 came out of the tear, followed the path and cleared in 9 s, base HP 100. Console clean.
 - Not checked: phone performance. The grove has about 40 lights and 700 beams, and the hub sky rift is kept loaded everywhere. A full 30-wave run on this map was not played.
+
+## Map shrink and Stormkeep v2 (Dec 16, Claude B, built and tested; supersedes the Stormkeep remake below)
+- Owner: redo the storm map with a different layout and look, and make everything smaller, because getting around the maps and the hub takes too long.
+- **Stormkeep v2, "Stormbreak isles":** three floating islands joined by stone bridges, plus a spawn landing in the west and the Storm Spire base in the east.
+  - Path: about 330 studs (was about 665). It zigzags across the three islands, crossing a bridge over open sky between each.
+  - Units can only go on the islands; the gaps are open sky ("Ground is too low"). About 18% of the bounds rectangle is buildable, and the middle island is mostly track.
+  - Spawn: a storm tornado instead of the rift vortex. It's a funnel of 16 spinning smooth rings, with smoke swirling off them, a glowing core column, sparks and ground dust, and it throws lightning onto its landing.
+  - Base: the Storm Spire, a tall stone tower with copper rings and a glowing crystal. It is a lightning target.
+  - Props (KeepLibrary): 6 tesla pylons between the lanes (lightning targets that block building), teal lanterns along the path, wind-bent dead trees, rune obelisks, aqueduct ruins, rocks and rubble. 9 drifting islands and 6 small terrain islands float around it.
+  - Sky: a grey-teal storm cyclone lies flat overhead (the sky black hole design, facing down), with a teal-grey cloud sea below.
+  - Weather (client Script StormFX.StormWeather): heavy rain around the camera; lightning on pylons and the spire, from the tornado, and into the clouds; sheet lightning; screen flash; and a cold, desaturated colour grade near the map.
+  - All rings are smooth bezier beams with matching tangents, and the bolts are tubes joined by spheres, so nothing shows cracks.
+- **Forgotten Grove shrunk:** the whole map was squeezed to 74% across and 86% deep around (10, -35), terrain included. Props were moved in and scaled to 0.88. The path was rebuilt and is about 380 studs (was about 500). Battlefield about 156 x 104. About 45% buildable.
+- **Hub shrunk:** the Astral District (dot's rebuild), stations, spawn and hub terrain are uniformly scaled to 0.65 about (0, 1.43, 1500), so walking distances are about a third shorter. The sky rift was not scaled. Ground is at y 7. Spawn to the Play portal takes about 5 s on foot.
+- Backups: ServerStorage.ClaudeB_ShrinkBackup holds the grove, the hub and their terrain from before the shrink.
+- Playtest:
+  - Hub: spawned on Pavement; walked to Play (5.3 s) and Summon (4.9 s), and both prompts were there.
+  - Grove Easy, through the party menu: arrived at (7, 3.6, -22), placed 2 archers, and wave 1 cleared with no base damage.
+  - Stormkeep Easy, through the party menu: arrived on the west island, placed 2 archers, and wave 1 cleared with no base damage. The tornado spins, and the weather ran on the client.
+- Not checked:
+  - waves past 1 on the shorter paths (balance)
+  - phone performance (the cyclone is 724 beams; rain is 900 particles a second)
+  - the match HUD, which is broken by a ClientController syntax error (see [[Claude Comms]])
 
 ## Shattered Stormkeep remake (Dec 16, Claude B, built and tested)
 - Owner had the first Stormkeep build removed and asked Claude B to remake it from scratch. It follows MapConfig.StormKeep exactly as it was: same waypoints, bounds and arrival, no config or script of Claude A's changed. Everything lives in Workspace.StormKeep; generated mesh sources are in ServerStorage.KeepLibrary (StormCitadel, BrokenTower, RuinWall, LightningRod, StormCrystal, StormBanner, BrokenBridge, SkyIsland).

@@ -1,7 +1,8 @@
 ---
 id: sclaude-riftbound-ui-layout
 title: "RIFTBOUND UI and Crate Pulls"
-version: 4
+folder: "Roblox/RIFTBOUND"
+version: 5
 created: 1797401032907
 updated: 1797407890401
 ---

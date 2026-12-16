@@ -1,7 +1,8 @@
 ---
 id: smx739e1p8lzor2
 title: "Constellations and tags"
-version: 1
+folder: "Guide"
+version: 2
 created: 1796273987389
 updated: 1796273987389
 ---

@@ -1,7 +1,8 @@
 ---
 id: sclaude-guide-images
 title: "Images and screenshots"
-version: 1
+folder: "Guide"
+version: 2
 created: 1797401974115
 updated: 1797401974115
 ---

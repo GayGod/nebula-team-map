@@ -1,7 +1,8 @@
 ---
 id: smx739e1p87bud3
 title: "Ranks and star classes"
-version: 2
+folder: "Guide"
+version: 3
 created: 1796273927389
 updated: 1797407892668
 ---

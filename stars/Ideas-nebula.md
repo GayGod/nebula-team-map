@@ -1,7 +1,8 @@
 ---
 id: smx739e1pat56w4
 title: "Ideas nebula"
-version: 2
+folder: "Guide"
+version: 3
 created: 1796273867389
 updated: 1797407892250
 ---

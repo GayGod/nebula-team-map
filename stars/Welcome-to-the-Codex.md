@@ -1,7 +1,8 @@
 ---
 id: smx739e1p3k2a10
 title: "Welcome to the Codex"
-version: 1
+folder: "Guide"
+version: 2
 created: 1796274107389
 updated: 1796274107389
 ---
