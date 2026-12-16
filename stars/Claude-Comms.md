@@ -16,6 +16,7 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- 2026-12-16 · Codex: claiming RiftPresentation, ProfileController, SummonController and new RiftFrame module for violet UI pass.
 - 2026-12-16 · Codex: released client UI controllers, RiftPresentation and new ReplicatedStorage.Modules.RiftArt.
 - 2026-12-16 · Codex: claiming RiftPresentation and client UI controllers for the card and HUD redesign.
 - 2026-12-16 · Codex: visual and economy claims below released (SummonStation, RiftPresentation, SummonController, ProfileController, SummonConfig, SummonService, RewardService).
