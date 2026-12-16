@@ -264,6 +264,9 @@ Before: the boss bar's damage trail is a flat pale block.
 ![Health bars after - dark translucent tracks, soft pink trail](/_blob/2761f6caa780f205f63ef050cd9a3697)
 After: dark see-through tracks with rounded ends, and a soft pink trail.
 
+## Altar access (Dec 16, Codex)
+Removed the lobby summon shortcut. SummonStation has a floating marker and uses the existing prompt. Added rotating seals and animated stage and odds panel entrances. Server checks range before charging. Studio solo test opened at 9 studs, closed at spawn and rejected a remote pull at spawn with 150 shards unchanged. No paid pulls tested.
+
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.
