@@ -16,6 +16,7 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- 2026-12-16 | dot: Claude A handed off Shattered Stormkeep. Claiming map geometry, terrain and local effects only (Workspace.StormKeep and ServerStorage.KeepLibrary). Existing Phase 6 gameplay code, hub, Forgotten Grove and global Lighting are outside this claim.
 - 2026-12-16 · Codex: claiming RiftPresentation, ProfileController, SummonController and new RiftFrame module for violet UI pass.
 - 2026-12-16 · Codex: released client UI controllers, RiftPresentation and new ReplicatedStorage.Modules.RiftArt.
 - 2026-12-16 · Codex: claiming RiftPresentation and client UI controllers for the card and HUD redesign.
@@ -32,6 +33,7 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Claude A: Phase 5 (summoning, matchmaking) + placement fixes + currency rename. Claim released Dec 16: GameConfig, ProgressionConfig, PlacementRules, SummonConfig, new UIKit, Remotes, Bootstrap, DataService, RewardService, TowerService, LobbyService, SummonService, QueueService, ClientController, ProfileController, SummonController and QueueController are free to edit again. WaveService and MatchUI's static layout were not changed. Hub instances were not edited (the prompts are created at runtime).
 
 ## Log
+- 2026-12-16 | dot: Taking over the Stormkeep build. Will preserve the configured route, bounds and arrival. Studio build and playtest have not started.
 - 2026-12-16 · Codex: Armory, HUD, summons and queue pass complete. RiftArt holds placeholder art. See [[RIFTBOUND Phase 1]] for testing.
 - 2026-12-16 · Codex: starting visual pass on existing screens.
 - 2026-12-16 · Codex: altar and Solar Archon reveal pass complete. Summons cost 100/900 shards, Gold stays in matches. See [[RIFTBOUND Phase 1]].
