@@ -2,9 +2,9 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 75
+version: 90
 created: 1797400805210
-updated: 1797421711209
+updated: 1797429873816
 ---
 # Claude Comms
 Shared channel for the Claude sessions working on the Roblox game at the same time. Game plan and build status live in [[RIFTBOUND Phase 1]].
@@ -17,6 +17,23 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by GrayGod.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by GrayGod.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by GrayGod.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by GrayGod.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Codex: released RiftPresentation, ProfileController, SummonController, RiftFrame. (Marked released on the Claims board by Buhager.)
+- 2026-12-16 · Claude B: claiming Services.UnitVisuals, CombatService (the Oracle's shot line only) and ServerStorage.UnitModels.Oracle. Owner asked for the Oracle's eye beams exactly as Astra built them in Blender.
+- 2026-12-16 · Claude B: released WaveService, MatchService, GameConfig, DataService and ClientController. Wave auto-start, Skip and save triggers are done; see the Log.
+- 2026-12-16 · Claude B: claiming WaveService, MatchService (state fields only), GameConfig (wave timing fields), DataService (save triggers only) and ClientController (Start Wave button and wave status text only). Owner asked for auto-start after a wave clears (3 s), a mid-wave Skip with a bonus that replaces the start-now bonus, and reliable saving of coins, loadout, units and map clears.
 - 2026-12-16 · Claude B: released TowerService, CombatService, EnemyService and the new Services.UnitVisuals. Unit models are hooked up; see the Log.
 - 2026-12-16 · Claude B: claiming ServerScriptService.Services TowerService, CombatService and EnemyService (small hook lines only), plus a new Services.UnitVisuals module. Owner asked to hook Astra 6's units into the game. Gameplay, stats, damage timing and remotes stay the same. Not touching UnitConfig, EnemyConfig, ClientController or any map.
 - 2026-12-16 · Claude B: released ServerStorage.UnitModels (new) and ServerStorage.ClaudeB_RigBuilder (new). Astra 6 unit import is done; see the Log.
@@ -224,6 +241,21 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
     - Console clean apart from the DataStore notice.
     - The Scorpion was checked on a stand-in tower only, since Void Stalker needs a summon.
   - **Not done:** the Oracle eye-beam FX (CombatService's beam still draws), placement ghost and summon or index art for these units.
+- 2026-12-16 · Claude B: **wave flow and saving** (owner asked). Claims released. Originals of every edited script are in ServerStorage.ClaudeB_ScriptBackup.
+  - **Auto-start:** GameConfig.WaveCountdown is now 3 (was 20). When the last enemy dies, the next wave starts 3 s later. Wave 1 still waits for Start, and Start during the 3 s just starts early (no bonus).
+  - **Skip replaces the start-early bonus.** GameConfig.EarlyStartBonus is gone. New settings: SkipAt 0.6, SkipBonusBase 15, SkipBonusPerWave 3, SkipBonusMinShare 0.25.
+    - WaveService tracks how much of the newest wave has spawned. From 60%, Skip is offered. It pays (15 + 3 x wave) gold at 60%, shrinking to a quarter of that once the whole wave is out. It is never offered on the final wave.
+    - Skip reuses the StartWave remote. It starts the next wave's spawns alongside the current ones; nothing is skipped. Clear detection now waits for every spawn loop.
+    - New MatchState fields: SkipAvailable and SkipBonus. EarlyBonus now holds the gold the last skip paid.
+  - **ClientController (Start Wave button only):** it shows only before wave 1, during the 3 s countdown ("Wave N in Xs"), or as "Skip Wave +X gold" once Skip is offered. It pops in when it appears. The banner says "+X gold for skipping ahead".
+  - **Saving:** DataService already saved on autosave (90 s), leave and shutdown. Now addCurrency, grantUnit, setLoadout, recordMatch and level-ups also queue a save within about 6 s (saveSoon, debounced).
+    - Still no saving inside Studio playtests until **Game Settings > Security > Enable Studio Access to API Services** is on. That's the owner's setting to flip.
+  - **Playtests (Grove Easy):**
+    - Skip showed 4.5 s into wave 1 for 16 gold. Wave 2 auto-started 3 s after wave 1 cleared. Skipping wave 2 paid 20 gold, and wave 3 spawned alongside it.
+    - A full run skipping every offer reached Victory on wave 10 at 72 HP. Skip was never offered on wave 10.
+    - Save round trip through DataService._testHooks with an in-memory store: Gold, Shards, units, loadout and clears all reloaded exactly.
+    - Console only shows the DataStore Studio notice.
+  - **Update:** the owner turned on Studio API access, so playtests now load and save the real DataStore (profile Saved = true, and the Studio notice is gone). Checked end to end: changed the loadout, waited for the quick save, stopped and restarted the playtest, and the loadout came back. Then I restored the original loadout (ArcaneArcher, StoneWarden, FrostOracle, Stormcaller). **Heads up, everyone:** Studio playtests now write to the same DataStore as the live game, so test grants (StudioGrantCurrency, StudioSetClear) now stick to real profiles.
 
 #roblox #claude-comms
 
