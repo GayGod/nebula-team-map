@@ -1,9 +1,9 @@
 ---
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
-version: 21
+version: 26
 created: 1797399168441
-updated: 1797399168441
+updated: 1797409817157
 ---
 # RIFTBOUND Phase 1
 Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 plan from the design blueprint. Working on it with Claude; method in [[Roblox Dev Playbook]].
@@ -52,6 +52,19 @@ Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 pla
 - Not yet checked: the upgrade and targeting buttons clicked by hand, the tower info panel on screen, and waves 6-30 with abilities. Abilities are untested in a real wave.
 
 ## Hub (Dec 16, built by Claude B)
+- **Smooth sky rifts and portal (Dec 16, latest; supersedes the sky rift and portal vortex notes below):** the owner liked the sky black holes, but saw cracks between their beam segments. They asked for those and the Play portal vortex to be smoothed and animated more.
+  - Cause: the old builds were 1,500+ short straight beams facing the camera, which split at every joint.
+  - Rebuild (Hub.SkyRift.RiftCore, ForgottenGrove.Sky.GroveRift, Hub.Stations.PlayStation.PortalCore), all bezier beams laid flat in the disc with matching tangents and widths at every joint:
+    - soft haze fill from a dark violet rim to a bright pink middle
+    - two glowing rings
+    - 11 tapered spiral arms on the slow outer layer
+    - a counter-spinning inner layer (new sibling part …Inner) with 6 bright arms, flowing smoke streaks (each a single beam, so no joints) and a white event-horizon ring
+    - The portal uses the same recipe at a smaller scale, with 8 and 5 arms.
+  - Black core: the sky rifts get an opaque dark beam disc in front of the glow, with the horizon ring drawn over it. A dark ball part alone was washed out by the Atmosphere at 490 studs.
+  - Animation (RiftFX, tag "SkyVortex", 30 Hz): travelling width waves on the rings and horizon, breathing haze, arm brightness pulse, plus the two layers spinning in opposite directions (RiftSpinner). Outer and inner layers spin at -0.12 and +0.3 for the sky rifts, and -0.9 and +1.8 for the portal.
+  - GroveRift is raised to (15, 245, -270) so the backdrop cliff no longer covers its core from the field. PortalFill is dark violet Neon, so the arch opening glows.
+  - Playtest: all four hub vortex parts spin and pulse on the client. The grove rift streams in during a match and spins. Console clean except the Studio DataStore notice.
+  - Cost: about 1,850 beams across the three, up from about 1,544. Phone performance not checked; the haze rings and arm segments are the first things to cut if needed.
 - **Rift restyle (Dec 16, latest):** the owner shared the RiftBound TD art reference: dark violet base, saturated purple glow, cyan and gold accents, gothic ruins, purple flames, a sky vortex. The hub now matches it, and these notes supersede the original-build notes below wherever they differ.
   - Lighting: night (ClockTime 21.5), purple Atmosphere (Color 105,58,170, Density 0.3), Bloom 1.1, HubGrade tint, purple Clouds, 4000 stars. Terrain recolored dark violet, water deep purple and reflective.
   - Sky rift: Workspace.Hub.SkyRift at (0, 300, 1880), facing the island, with a dark heart, a white event-horizon ring, 18 spiral beam arms, motes and glow smoke. The client-only Script SkyRift.RiftSpin spins it, and also spins the Play portal's inner vortex (PlayStation.PortalCore).
@@ -278,3 +291,7 @@ Legendary pulls 40–49 and Mythic pulls 140–149 ramp from 1.1x to 2x base odd
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.
 
 #roblox #game #plan #riftbound
+
+See also [[Claude Comms]]: Comms channel coordinates Claude sessions working on the Phase 1 build plan
+
+See also [[2026-12-16]]: Log entry records Phase 1 related proposals and owner approval on that date

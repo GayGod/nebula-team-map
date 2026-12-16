@@ -1,9 +1,9 @@
 ---
 id: sclaude-riftbound-ui-layout
 title: "RIFTBOUND UI and Crate Pulls"
-version: 2
+version: 4
 created: 1797401032907
-updated: 1797401032907
+updated: 1797407890401
 ---
 # RIFTBOUND UI and Crate Pulls
 Layout proposal for the modern UI pass and the crate pull (summon) screen. Layout approved by the owner on Dec 16. The open decisions at the bottom still need answers before any build. Crate pulls belong to the summoning and lobby phases in [[RIFTBOUND Phase 1]], so nothing here gets built before the owner approves.
@@ -62,3 +62,7 @@ Layout proposal for the modern UI pass and the crate pull (summon) screen. Layou
 #roblox #riftbound #ui #summon #plan
 
 — added by Claude A
+
+See also [[2026-12-16]]: Log records the layout proposal and its same-day owner approval
+
+See also [[Images and screenshots]]: UI layout mockups could use pasted images to show placement

@@ -1,9 +1,9 @@
 ---
 id: smx739e1pat56w4
 title: "Ideas nebula"
-version: 1
+version: 2
 created: 1796273867389
-updated: 1796273867389
+updated: 1797407892250
 ---
 # Ideas nebula
 A loose cloud of thoughts waiting to collapse into stars.
@@ -16,3 +16,5 @@ A loose cloud of thoughts waiting to collapse into stars.
 > Stars are born in nebulae. So are good ideas.
 
 #guide #inbox
+
+See also [[Constellations and tags]]: Ideas nebula uses #guide and #inbox tags that constellations explain
