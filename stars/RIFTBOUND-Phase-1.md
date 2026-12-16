@@ -300,6 +300,12 @@ RiftArt provides shared placeholder portraits and animated rings. Armory preview
 ## Shattered Stormkeep handoff status (Dec 16, dot)
 - At the owner's request, removed dot's Stormkeep geometry, effects, and terrain pass only in Studio version 52. The earlier version 51 build is historical, not a current delivery. The existing Phase 6 map menu, unlocks, and gameplay configuration were not removed. This entry does not describe anyone else's later Stormkeep edits.
 
+## Hub finish: starstone, Relic Exchange, and currency UI (Dec 16, dot)
+- **Starstone and pillars (Studio v65/v67):** kept the original pointed silhouette, added granite grain, narrow illuminated mineral veins, and a periodic spark shed. The final motion uses a slow single-axis turn and soft hover; the glow pulses without kicking the stone. Retextured 32 lobby pillars with dark stone, iron bands, and hanging chains. Verified continuous motion and the glow pulse in a solo playtest. Earlier starstone motion and original pillars are in `ServerStorage.StarstoneAndPillarsBackup_20261216`.
+- **Relic Exchange and station signs (Studio v70):** replaced the stall with a walk-in vault using a custom textured entrance and sculpted counter, vaulted slate roof, leaded windows, and lit relic displays. Replaced the Play, Shop, and Leaderboard billboards with mounted enamel plaques under `Workspace.Hub.AstralDistrict.Station Nameplates`. The Play prompt and station pads were kept; no shop purchase logic was added. Verified walk-in access and the Play prompt in Studio. Earlier shop builds, floating signs, and currency UI originals are in `ServerStorage.RelicExchangeBackup_20261216`.
+- **Currency art (Studio v70/v72):** `ReplicatedStorage.Modules.RiftCurrencyArt` supplies the stamped Gold coin in Match HUD/price rows and the Rift Shard in Profile/Summon. The v72 shard is a jagged starstone cluster and leaves Gold unchanged. Verified both HUD placements in Studio. No currency values changed. The owner is handling final image assets; this Git update does not include image files.
+- These changes are Studio saves, not a Roblox game publish. Phone performance has not been checked.
+
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.
