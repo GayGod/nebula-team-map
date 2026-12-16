@@ -289,6 +289,17 @@ Legendary pulls 40–49 and Mythic pulls 140–149 ramp from 1.1x to 2x base odd
 ## Armory and card redesign (Codex)
 RiftArt provides shared placeholder portraits and animated rings. Armory previews stats and skills, with unowned portraits in shadow. Added hub bearings, HUD and hotbar styling, summon card transitions, queue countdown meter, client bloom adjustment and modal blur. Desktop solo checks covered Armory, a simulated x10, queue and match entry. Results and mobile layouts still need playtesting.
 
+## Hub rebuild and waterfront polish (Dec 16, dot)
+- Rebuilt the full hub to match the Summon altar: an animated orrery court, blackstone promenades, ruined cloisters, new station facades, and a lake overlook. The original HubSpawn, station pads, Summon altar, sky rift, terrain, and global lighting stayed in place.
+- Added the Drowned Reliquary around the lake: flooded ruins, a broken tide gate, submerged shelves, crystal beacons, and dusk reeds.
+- Replaced only the Play gate's center vortex with the Prism Threshold. The two crystal halves draw inward, split with a refraction wave and sparks, then settle; the outer arch and PlayPrompt stay in place.
+- Removed the floating Summon label and the Play and Summon HUD shortcuts. UNIT INDEX is the only hub navigation button; Play and Summon still open at their stations.
+- Studio solo: verified spawn and navigation, both world prompts, the Unit Index click, and the prism's full charge-and-release cycle. Phone performance has not been checked. Saved to Team Create as Studio version 63; not published.
+- Rollback copies: `ServerStorage.HubFullBackup_20261216` for the original hub and `ServerStorage.HubWaterfrontBackup_20261216` for the pre-polish Play portal and UI sources. The latter also retains the first prism animation.
+
+## Shattered Stormkeep handoff status (Dec 16, dot)
+- At the owner's request, removed dot's Stormkeep geometry, effects, and terrain pass only in Studio version 52. The earlier version 51 build is historical, not a current delivery. The existing Phase 6 map menu, unlocks, and gameplay configuration were not removed. This entry does not describe anyone else's later Stormkeep edits.
+
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
 - Units (8-unit roster, upgrades, selling, targeting modes), match HUD and bosses, player data, lobby, multiplayer, expansion worlds.
