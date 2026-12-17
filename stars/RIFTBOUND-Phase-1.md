@@ -2,9 +2,9 @@
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
 folder: "Roblox/RIFTBOUND"
-version: 49
+version: 57
 created: 1797399168441
-updated: 1797494454681
+updated: 1797501000000
 ---
 # RIFTBOUND Phase 1
 Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 plan from the design blueprint. Working on it with Claude; method in [[Roblox Dev Playbook]].
@@ -523,6 +523,72 @@ At spawn, facing Play: the compass star, VesperHeartfire, and Summon and Shop to
 
 ![Leaderboard plot](/_blob/abb4171a953ac840137c917cf39f0932)
 The new standing record board under the LEADERBOARD sign.
+
+### Nightfall scaled up and bloom lowered (Dec 17, Claude A, tested)
+- Owner: the square felt too compact ("scale it up a bit", then "bigger"), and there was way too much bloom.
+- **Scale:** Workspace.Hub.Nightfall is now Model:ScaleTo(1.7) about its pivot (0, 6.685, 1500), so the plot floor stays at y 7.42. The town is about 1,050 studs across including the skyline. Spawn to the Play pad is now about 47 studs (about 2 s at walk speed 24).
+- **Stations** moved out to the scaled plots at their original size, not scaled: Play (0, 1546.6), Summon (48.5, 1501.7), Shop (-54.4, 1503.4), Leaderboard (-34, 1459.2). The prompts moved with them.
+- **MoonwaterMotion** (inside Nightfall) now multiplies its stored animation offsets by model:GetScale(), so the flags and crystals stay attached at any scale. Change the scale with Model:ScaleTo only.
+- **NightfallFX** reads a Scale attribute (now 1.7) and scales the plot positions, halos, aurora, mist, lanterns and pier wisps to match.
+- **Bloom:** in the hub, NightfallFX now *lowers* bloom to Intensity 0.45, Size 20, Threshold 1.6 (it used to raise it to 1.35). Lighting's own bloom (1.1, 36, 0.95) is restored when the hub effects sleep, so the match maps are unchanged.
+- Checked in play: spawned on the floor, both prompts at the moved pads, bloom values applied, console clean. Not checked: walking the whole square and the Event pier by hand, and phones.
+
+![Nightfall at 1.7x](/_blob/368a992ced497a72b0712f329dbb4d6a)
+The square at 1.7x, with more room between the stations.
+
+![At spawn with lower bloom](/_blob/4b5ee9430d6ac50ab497618359267b7b)
+At spawn with the lower bloom: signs and windows read crisply.
+
+### Shop scaled up (Dec 17, Claude A, tested)
+- Owner: the shop looked a little too small next to everything else.
+- Workspace.Hub.Stations.ShopStation is now 1.35x bigger (Model:ScaleTo), kept centred on its plot with its base on the floor (y 7.5). GloamExchange went from scale 2.42 to 3.27.
+- GloamPlayback reads the model scale when it starts, but its 29 Bind rest offsets and its EnterDistance and ExitDistance are plain attributes. They were multiplied by 1.35 to match (now 35.1 and 36.5). The model has a ScaledBy attribute noting this. **To rescale the shop again, scale those attributes by the same ratio.**
+- Checked in play: walked up to the counter, the shop opened (shelves, awning and Heartlight on) with every moving piece in place. Console clean.
+
+![Shop at 1.35x, open](/_blob/368a93a9e3351c28d417c76f2bfb7b59)
+The Gloam Exchange open at its new size.
+
+### Play crystal turning pink after load (Dec 17, Claude A, fixed)
+- Owner: the Play crystal (VesperHeartfire) looks purple when the game first loads, then turns all pink once "the lighting or something loads".
+- **Cause:** NightfallFX added its own colour grade (NightfallGrade: +0.12 saturation, +0.06 contrast, violet tint) when the client script started. Stacked on Lighting's HubGrade (+0.12 saturation, +0.22 contrast), it pushed the crystal's violet glass and neon to hot magenta. Turning only that grade off in play brought the purple back. VesperHeartfire's own Playback keeps its edit-time colours (checked), so it wasn't the cause.
+- **Fix:** NightfallFX no longer creates NightfallGrade. It still lowers bloom in the hub. HubGrade and the rest of Lighting are unchanged.
+- Checked in play: no NightfallGrade in Lighting, bloom 0.45/20/1.6, all 116 FX parts running, crystal stays violet, console clean.
+
+![Before: crystal pushed to pink](/_blob/963c3229d958e6ef17763de6d771f873)
+Before: with the extra grade, the crystal and arch read hot pink.
+
+![After: crystal stays violet](/_blob/6a05b9a392948271061d32a1dc862e64)
+After: the crystal keeps its violet colour.
+- **Follow-up (same day):** owner: still too pink; they want the deep, clear purple from a screenshot taken while the game was still loading. Turning things off one at a time in play showed the real cause: **VesperHeartfire's own 11 lights** (pink and magenta PointLights and SpotLights, animated by Playback) shine on the glass and wash it pink. They aren't lit yet in the first moments of loading, which is the look the owner liked.
+  - **Fix:** all 11 lights in VesperHeartfire are now Enabled = false, each with a DisabledBy attribute, plus LightsOff = true on the model. Playback only sets Brightness and Range, so they stay off. Set Enabled = true to restore them.
+  - NightfallFX also has no light shaft on the Play plot now (noShaft), since it added a violet-pink wash over the crystal.
+  - Checked in play 10 s after load: 0 crystal lights on, no Play beam, crystal deep indigo-purple matching the owner's screenshot, console clean. Not checked: how the opening animation looks without its light flare.
+
+![Deep purple crystal](/_blob/e391fb4d05457ad301264f833aecb10f)
+The Play crystal after a full load: deep, clear purple, as the owner wanted.
+
+## SummonNova summon crystal (Dec 17, Claude, Vesper session, tested)
+- Owner: import the summon crystal (SummonNova.blend) into Studio, as close to Blender as possible, with the same kind of walk-up show as the Play crystal.
+- **Model:** Workspace.Hub.SummonNova, its own model (SummonStation is untouched). Playback follows its Root, so it works wherever the model is placed. ModelStreamingMode Persistent. Real scale, about 29 studs.
+- **Parts:** 12 static chunks (SNS_*, merged per material; solid ones collide) and 256 animated pieces (SNA_<bone>_<material>, no collision or queries), plus Lights. The silk banners are 7-bone chains, so they were split into rigid segments that overlap slightly and don't gap when they bend.
+- **Assets (group-owned):** GLB mesh model 112867607602594. The baked animation (45 animated bones, all 468 frames at 30 fps, 5 emission curves and 3 light curves) was packed into lossless image 131427655575060 and decoded once in Studio (checksums matched). It now lives in SummonNovaData: an Anim folder of 45 modules, plus Layout and Look. Bone scale is 1 on every frame, so only position and rotation are stored.
+- **Walk-up show (client Script Playback), using Blender's own clips:**
+  - Idle (frames 1–180) loops while you're away.
+  - Within 34 studs (WakeRange attribute), Approach (181–222) opens it, then Ready (223–342) loops while you stay. It closes when you're more than 40 studs away.
+  - Walking away plays Depart (433–468) back to Idle. Turning back halfway plays Approach or Depart backwards, so it never jumps. Entering a clip from mid-loop blends over 0.35 s.
+  - **Summon hook:** firing the BindableEvent Playback.PlaySummon on the client plays Blender's Summon burst (343–432) once while it's open, then returns to Ready. Nothing fires it yet, so wiring it to the summon UI is up to whoever owns SummonController.
+  - Beyond 240 studs from both character and camera (SleepRange) it holds its pose and does no per-frame work, and it wakes inside 220.
+  - The ShowState attribute reads idle, approach, ready, summon, depart or asleep.
+- **Look:** glow materials (Flare, Hot silk, Lavender ice, Orchid, Stellar white) are Neon. The crystals (Iris, Blue fire, Imperial amethyst) are Glass at 0.2 transparency and turn Neon only at their emission peaks. Gold, champagne and patina are SmoothPlastic pushed toward gold. Crystal colours lean slightly blue to offset the hub's pink grade. Emission curves and light energy follow Blender frame by frame.
+- **Lights:** the first pass, with only Blender's 3 violet point lights at full strength, washed everything magenta. Blender balances them with about 1,280 W of warm and lilac area light. Now the 3 violet point lights (Fires, Pool, Pulse) run at a low level (Brightness up to 0.8), plus 3 static SpotLights (Key_Crown, Key_Sunsilk, Key_Lilacfill) aimed like Blender's Crown, Sun silk and Lilac fill area lights. Global Lighting was not changed. If it still reads too pink, the Light_* PointLights can be switched off; Playback only sets their Brightness and Range.
+- **Checked in play:**
+  - Idle at 80 studs; Approach to Ready at 16; Depart to Idle at 60; turning back mid-Approach reversed it to Idle.
+  - PlaySummon ran the burst for about 3 s and returned to Ready.
+  - Asleep at 300 and 230 studs, awake again at 150.
+  - Compared with SummonNova.png: crystals blue-violet, rings gold-copper, blades dark with lavender edges.
+  - Console clean.
+- **Not checked:** phones (256 parts moved per frame while awake) and multiple players.
+- Source: SummonNova.blend and the SummonNova_Studio export folder are in the owner's Codex outputs folder (2026-12-16\are\outputs).
 
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
