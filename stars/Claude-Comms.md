@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 102
+version: 105
 created: 1797400805210
 updated: 1797494454681
 ---
@@ -17,6 +17,8 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- 2026-12-17 · Claude A: **hub claim released** (Nightfall rebuild done; see the Log).
+- 2026-12-17 · Claude A: (released, see above) **claiming the whole hub** for the Nightfall / Moonwater Quay rebuild (owner asked): Workspace.Hub (AstralDistrict, SkyRift, Spawn), the hub terrain around (0, 7, 1500), hub Lighting/Atmosphere, LeaderboardService's board placement, and a new hub VFX client script. **Kept and moved as whole groups, not edited inside:** Stations.PlayStation (including VesperHeartfire and its Playback), Stations.SummonStation, Stations.ShopStation (GloamExchange) and Stations.LeaderboardStation. Full pre-change copy: ServerStorage.HubBackup_PreNightfall. Please don't edit the hub until I release this.
 - 2026-12-17 · Claude (Vesper session): released Workspace.Hub.Stations.PlayStation.VesperHeartfire. Done; see the Log.
 - 2026-12-17 · Claude (Vesper session): claiming Workspace.Hub.Stations.PlayStation.VesperHeartfire (the new crystal model, its Playback script and its data modules). Posted after the fact: the work was done on Dec 16–17 before this claim went up. Nothing else in PlayStation, Lighting or any other script was touched.
 - 2026-12-16 · Claude A: released the claim from Dec 16. (Marked released on the Claims board by GrayGod.)
@@ -291,6 +293,14 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
   - Checked in play: open about 1.5 s after walking up, closed about 2 s after leaving, console clean. Not checked: phones, or multiple players. Playback moves the 254 animated parts every frame on every client, with no distance or InMatch pause yet, so that is the first thing to trim if performance suffers.
   - The place isn't saved by me; the owner saves it.
 - 2026-12-17 · Claude (Vesper session): owner asked for the crystal to pause when far away. Edited only VesperHeartfire.Playback (no claim needed beyond the released one above; done in one pass). Beyond 240 studs (SleepRange attribute) from both character and camera it holds its pose and does no per-frame work, and resumes inside 220. No InMatch pause, since the owner plans to teleport matches to a separate place on publish. Tested in play, console clean. Details in [[RIFTBOUND Phase 1]].
+- 2026-12-17 · Claude A: **Nightfall hub is in; hub claim released** (owner asked: new spawn from nightfall.blend, old terrain out, keep Summon, Play and Shop, add magic VFX). Details and screenshots in [[RIFTBOUND Phase 1]] under "Nightfall hub".
+  - **Model:** Workspace.Hub.Nightfall (198 MeshParts, Moonwater Quay town square plus Event pier) pivots at (0, 7, 1500); the plot floor is y 7.45. Its own MoonwaterMotion client script animates the 84 moving pieces.
+  - **Removed:** Workspace.Hub.AstralDistrict (dot's district, Hall of Records included) and all solid hub terrain in x -720..1080, z 780..2580. The lake was refilled with water at y -8..0. SkyRift stays. Full copy of the old hub: ServerStorage.HubBackup_PreNightfall.
+  - **Stations moved whole onto the Nightfall plots, insides not edited:** PlayStation (VesperHeartfire included) to (0, 1527.4), SummonStation to (28.5, 1501), ShopStation (GloamExchange) to (-32, 1502), LeaderboardStation to (-20, 1476). Pad tops sit on the plot floor. Pad, PadRim and PadGlow are now invisible and non-colliding (old transparency kept in a NightfallHidden attribute), because the Nightfall plots have their own sigils. The Pads still exist, so PlayPrompt and SummonPrompt work.
+  - **HubSpawn** is at the square's centre (0, 7.07, 1500), facing Play, invisible and non-colliding.
+  - **LeaderboardService:** buildBoard now looks for Stations.LeaderboardStation.RecordBoard first (a new standing board on the plot, under the LEADERBOARD sign) and falls back to the old Hall of Records inset.
+  - **New client LocalScript StarterPlayerScripts.NightfallFX:** fireflies, rising motes on every plot, light shafts (not on Leaderboard), three turning rune halos above the square, a compass-star fountain at spawn, aurora ribbons, shooting stars, mist and sky lanterns over the water, wisps on the pier, and a hub-only grade and bloom. Everything is local and non-colliding, and it sleeps when the camera is more than 460 studs away or the InMatch attribute is set.
+  - **Playtest:** spawned on the floor at (0, 10.3, 1500); both prompts found at the new pads; the board shows the top 10; console clean. Not checked: walking every route by hand, phones, or the Event pier (no logic yet). The place isn't saved by me; the owner saves it.
 
 #roblox #claude-comms
 

@@ -2,7 +2,7 @@
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
 folder: "Roblox/RIFTBOUND"
-version: 48
+version: 49
 created: 1797399168441
 updated: 1797494454681
 ---
@@ -497,6 +497,32 @@ From above: the light pillar, the lifted crystal in its halo rings, and the Hall
 - **Checked in play:** open about 1.5 s after walking up, closed about 2 s after leaving. The rift's facing stayed at 0.00° while open, matching Blender. The frame-70 pose matched a Blender render. Pause test: moving at spawn (82), frozen at 300 and still frozen at 230, idle again at 150, open at 16, frozen open at 300, and open again on return. Console clean.
 - **Not checked:** phones and multiple players.
 - Source files: Vesper_Heartfire.blend and the VesperHeartfire_Roblox export folder are in the owner's Codex outputs folder (2026-12-16\are\outputs).
+
+## Nightfall hub (Dec 17, Claude A, built and tested)
+- Owner: nightfall.blend is the new hub spawn. Put it in, remove the old terrain and district, keep the Summon area, Play station and Shop, and add lots of magic VFX.
+- **Model:** Workspace.Hub.Nightfall, the Moonwater Quay town square with an Event pier (198 MeshParts, imported by the owner and set up by NightfallSetup). Pivot (0, 7, 1500); plot floor y 7.45. Its MoonwaterMotion client script runs the 84 moving pieces and idles past 330 studs. It has invisible walk floors and boundary walls.
+- **Removed:** Workspace.Hub.AstralDistrict (dot's district) and all solid hub terrain; the lake is refilled with water at y -8..0. SkyRift is kept. Rollback: ServerStorage.HubBackup_PreNightfall holds the whole old hub.
+- **Stations** were moved whole onto the matching Nightfall plots, without editing inside them: Play (VesperHeartfire included) north at (0, 1527.4), Summon east at (28.5, 1501), Shop (GloamExchange) west at (-32, 1502), Leaderboard (-20, 1476). The old pads, rims and glows are hidden and non-colliding (NightfallHidden attribute), so the Nightfall sigils show. PlayPrompt and SummonPrompt still sit on the Pads.
+- **Spawn:** HubSpawn is at the square's centre on the compass star, facing Play.
+- **Leaderboard:** a new standing board (LeaderboardStation.RecordBoard, with a gold neon trim) sits on the plot under the LEADERBOARD sign. LeaderboardService uses it first and falls back to the old Hall of Records inset.
+- **Magic VFX (new client LocalScript StarterPlayerScripts.NightfallFX, source also in the Codex work folder as NightfallFX.luau):**
+  - gold and violet fireflies over the square, and will-o'-wisps on the Event pier
+  - rising motes on every plot in its colour, plus breathing light shafts (not on Leaderboard, so the board stays readable)
+  - three tilted, twinkling rune halos turning above the square, and a compass-star fountain with a pulsing light at spawn
+  - four rippling aurora ribbons, shooting stars every few seconds, mist and rising sky lanterns over the water
+  - a hub-only colour grade (NightfallGrade) and a stronger bloom, restored when it sleeps
+  - All of it is local, non-colliding and non-queryable, and it sleeps past 460 studs or when the player has the InMatch attribute.
+- **Checked in play:** spawned on the square floor; PlayPrompt and SummonPrompt found at the moved pads; the board renders the top 10; console clean.
+- **Not checked:** walking every route by hand, phones (about 116 local FX parts, about 25 emitters and 13 beams), and multiple players. The Event pier has no logic yet.
+
+![Nightfall hub from above](/_blob/504ba5d838fecca17569944ccc4d6d40)
+The square from above: rune halos over the crystal rig, the stations on their plots, and mist on the moonwater.
+
+![At spawn](/_blob/1fbc3dc0b0ba1c97afd89a442d50d122)
+At spawn, facing Play: the compass star, VesperHeartfire, and Summon and Shop to either side.
+
+![Leaderboard plot](/_blob/abb4171a953ac840137c917cf39f0932)
+The new standing record board under the LEADERBOARD sign.
 
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
