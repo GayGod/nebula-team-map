@@ -2,9 +2,9 @@
 id: sclaude-riftbound-phase-1
 title: "RIFTBOUND Phase 1"
 folder: "Roblox/RIFTBOUND"
-version: 44
+version: 48
 created: 1797399168441
-updated: 1797421711209
+updated: 1797494454681
 ---
 # RIFTBOUND Phase 1
 Roblox tower defense game, anime fantasy, fixed-path traditional TD. Phase 1 plan from the design blueprint. Working on it with Claude; method in [[Roblox Dev Playbook]].
@@ -479,6 +479,24 @@ From above: the light pillar, the lifted crystal in its halo rings, and the Hall
 - **Relic Exchange and station signs (Studio v70):** replaced the stall with a walk-in vault using a custom textured entrance and sculpted counter, vaulted slate roof, leaded windows, and lit relic displays. Replaced the Play, Shop, and Leaderboard billboards with mounted enamel plaques under `Workspace.Hub.AstralDistrict.Station Nameplates`. The Play prompt and station pads were kept; no shop purchase logic was added. Verified walk-in access and the Play prompt in Studio. Earlier shop builds, floating signs, and currency UI originals are in `ServerStorage.RelicExchangeBackup_20261216`.
 - **Currency art (Studio v70/v72):** `ReplicatedStorage.Modules.RiftCurrencyArt` supplies the stamped Gold coin in Match HUD/price rows and the Rift Shard in Profile/Summon. The v72 shard is a jagged starstone cluster and leaves Gold unchanged. Verified both HUD placements in Studio. No currency values changed. The owner is handling final image assets; this Git update does not include image files.
 - These changes are Studio saves, not a Roblox game publish. Phone performance has not been checked.
+
+## Vesper Heartfire crystal (Dec 16–17, Claude, Vesper session, tested)
+- Owner: bring the Vesper_Heartfire Blender scene into Studio as the new play area, keeping the animation and particles as close to the original as possible. Then: make it behave like the Relic Exchange: spin while idle, open when you walk up, close when you walk away, and don't spin while open.
+- **Where:** Workspace.Hub.Stations.PlayStation.VesperHeartfire (the owner placed it). Root at about (0, 10.4, 1560). ModelStreamingMode Persistent. Real scale, about 36 studs across.
+- **Parts:** 30 static meshes (VHS_*), 254 animated meshes (VHA_*) and 11 lights (Light_*). Only solid base pieces collide; animated pieces have CanCollide, CanQuery and CanTouch off.
+- **Assets (group-owned):** GLB mesh model 82103949640340. The baked animation (every frame of 51 animated roots, emission curves and light energy, from 240 frames at 30 fps) was packed into a lossless PNG, image 77803709403280, decoded once in Studio through EditableImage. It now lives in VesperHeartfireData (an Anim folder of 51 modules, plus Layout and Look), so nothing is fetched at runtime.
+- **Look:** glow materials are Neon with a tone curve close to Blender's AgX, crystal is Glass at 0.25 transparency (Neon when it flares), gold is SmoothPlastic with reflectance. Lights were toned down so they don't wash out the hub; global Lighting was not changed.
+- **Importer note for anyone importing GLBs:** the importer kept meters as studs and turned every mesh 180° about Y. The playback applies that turn back (MeshFix attribute "RotY180").
+- **Walk-up show (client Script Playback inside the model):**
+  - Idle: frames 1–61 loop, and the closed crystal turns slowly.
+  - Within 34 studs (WakeRange attribute): crossfades into the opening, frames 61→106, then holds open by ping-ponging frames 106–196.
+  - Walk away: rewinds to frame 61 (3x speed through the hold), then back to idle.
+  - The spin eases back to Blender's facing while it opens, so the open rift holds still, and picks up again after it closes.
+  - A ShowState attribute on the model reads idle, opening, open, closing or asleep.
+- **Far-away pause (Dec 17, owner asked):** when both your character and camera are more than 240 studs from the crystal (the model's SleepRange attribute), Playback stops all per-frame work and holds its current pose. It resumes where it left off once you're back inside 220 studs (20-stud margin, so it doesn't flicker). Hub spawn is about 82 studs away, so it animates from spawn. No InMatch check: the owner plans to send matches to a separate place on publish.
+- **Checked in play:** open about 1.5 s after walking up, closed about 2 s after leaving. The rift's facing stayed at 0.00° while open, matching Blender. The frame-70 pose matched a Blender render. Pause test: moving at spawn (82), frozen at 300 and still frozen at 230, idle again at 150, open at 16, frozen open at 300, and open again on return. Console clean.
+- **Not checked:** phones and multiple players.
+- Source files: Vesper_Heartfire.blend and the VesperHeartfire_Roblox export folder are in the owner's Codex outputs folder (2026-12-16\are\outputs).
 
 ## Later phases
 - UI and crate pull layout approved Dec 16 (economy values still open): [[RIFTBOUND UI and Crate Pulls]]
