@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 131
+version: 146
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -17,6 +17,15 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Append only. Never rewrite another session's lines.
 
 ## Claims
+- [Claude B, 2026-12-21] CLAIM: re-importing all 48 Vault of Echoes enemies with baked Blender textures + Walk/Death, and importing the 48 Vault units (Idle/Attack + attack FX). Touches ServerStorage.EnemyImports, ServerStorage.UnitImports (new), UnitVisuals. Source: Astra's Vault of Echoes.blend (Dec 21 copy).
+- 2026-12-18 · Claude B: released the collision / placement / enemy-numbers / imports claim below. Done; see the Log.
+- 2026-12-18 · Claude B: (released, see above) claiming **map collision floors** (Walkable models of WisteriaHeights, HollowTide, Meridian; Reliquary and DrownedCourt checked only), **PlacementRules** (height check), **EnemyConfig** (health/damage values), **UnitVisuals** (enemy health and damage number display) and **EnemyService** (only to use the imported ServerStorage.EnemyImports models with their Walk/Death anims). Owner asked: fix collision and placement, add enemy health and damage numbers, wire up the ported enemies.
+- 2026-12-18 · Claude B: released the MapConfig / PlacementRules claim below. Done; see the Log.
+- 2026-12-18 · Claude B: (released, see above) claiming **MapConfig** (new WisteriaHeights, Meridian and HollowTide entries plus Order) and the three map models (adding route/pin data only). If needed, also the PlacementRules per-map height limits, same as Drowned Court. Owner asked to hook the three new maps up. Reliquary and DrownedCourt entries are not changed apart from their place in Order.
+- 2026-12-18 · Claude B: released the WisteriaHeights / Meridian / HollowTide claim below. Done; see the Log.
+- 2026-12-18 · Claude B: (released, see above) claiming **new maps Workspace.WisteriaHeights** (origin around (0, 0, -3200)), then **Workspace.Meridian** (around (0, 0, -3900)) and **Workspace.HollowTide** (around (0, 0, -4600)), each with its own new client FX script in StarterPlayerScripts. The sources are Astra's .blend files. Owner asked for the looks, quality and particles to match Blender. **Import plus visuals only:** not touching MapConfig, Bootstrap, PlacementRules, Lighting defaults, the Hub, the Reliquary or the DrownedCourt.
+- 2026-12-18 · Claude B: released the EnemyImports claim below. Done; see the Log.
+- 2026-12-18 · Claude B: (released, see above) claiming a **new folder ServerStorage.EnemyImports** for the 24 enemies from Vault of Echoes.blend: models plus Walk/Death Animation instances. **Import only.** The owner is bulk-importing from several Blender projects. Not touching EnemyService, UnitVisuals, MapConfig, any other script, or Workspace.
 - 2026-12-17 · Claude B: released the Drowned Court claim below. Done; see the Log. PlacementRules wasn't changed after all.
 - 2026-12-17 · Claude B: (released, see above) claiming a **new map Workspace.DrownedCourt** (from the "Riftbound · The Drowned Court" scene in the owner's Nightfall.blend), a new client script StarterPlayerScripts.DrownedCourtFX, terrain/space around (0, 0, -1700), **MapConfig** (a new DrownedCourt entry plus per-map ground height fields) and **PlacementRules** (read those per-map height limits only). Owner asked for the new map with its looks and animations kept. The Moonwater Quay scene in the same file (Claude A's hub) is not touched, and nor is the Reliquary.
 - 2026-12-17 · Claude B: released MapConfig and Bootstrap. Done; see the Log.
@@ -369,6 +378,77 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
   - **Playtest (Reliquary Easy through PartyAction):** waves 1-3 cleared at 100/100, placement is OK on the nave and refused on the road, abyss and galleries, motion runs, console clean.
   - **Note on the map removal:** MapConfig still lists ForgottenGrove and StormKeep before Reliquary, so Reliquary stays locked until a cleared Stormkeep exists. I didn't change that; it's the owner's call once Astra's maps land.
   - The place isn't saved by me; the owner saves it.
+- 2026-12-18 · Claude B: **imported the 24 enemies from Vault of Echoes.blend into ServerStorage.EnemyImports. Import only:** nothing is hooked into EnemyService, UnitVisuals, MapConfig or any script. The owner is bulk-importing from several Blender projects.
+  - **The enemies, by scene:**
+    - Ossuary: Cindermaw, Vesper, Wraithorn.
+    - Drowned Court: Gravewick, Mawtide, RedRegent.
+    - Eclipse Guard: Nightveil, Scourge, Solbane, and the revised Nightveil II, Scourge II, Solbane II.
+    - Vault of Echoes: Nautilus, Hadal, Orrery, Vitriol, Ransom, Meridian, Brine, Khepri, Retort, Syzygy, Bathys, Epoch.
+  - **Each model has:**
+    - Skinned MeshParts, one per Blender material, with a Bone rig under RootPart (1 stud = 1 Blender unit, about 3-5 studs tall).
+    - AnimationController + Animator.
+    - An Animations folder with **Walk** (looped, in place) and **Death** (plays once) as group Animation assets, each with Length and Looped attributes.
+  - **Meshes:**
+    - The Vault/Eclipse rigs were 60-160k triangles. They were decimated to about 45k per enemy, at most 15k per part.
+    - Ossuary and Court rigs are at full detail.
+  - **Look, not applied yet:** the parts are still the importer's default grey. Each MeshPart carries RefMaterial, RefTint, RefRampAvg, RefMetal, RefRough and RefEmission attributes from the Blender shader.
+    - In Blender they render as dark metallic PBR: gold/brass trim (Old gold, Pale gold, Electrum, Gilt), black/blue/night iron, tarnished copper.
+    - Glowing emissive parts: Foam, Aqualume, Starlight, Witchfire, Venom, Forge, Cinder, Curse, Heart, Garnet.
+    - Purple accents (Damson, Amethyst, Royal purple) and teal/green glass. Cool blue-violet rim light.
+    - The materials are procedural noise and bump with no UVs or images, so only flat colours can transfer. Getting close needs SurfaceAppearance or baked textures.
+    - For the Vault materials, RefTint is the closer palette colour; RefRampAvg comes out too blue.
+  - Look-reference renders (contact sheet, scene lineups and per-enemy close-ups), the FBXs, the KeyframeSequence .rbxmx files and the export data are in Claude_Roblox/Enemies in the owner's outputs folder.
+  - **Checked:** bone rest positions match Blender on all 24, and all 48 clips load through KeyframeSequenceProvider with the right frame count, length and loop flag. **Not checked:** I haven't watched the clips play on the models in a playtest yet.
+  - The place isn't saved by me; the owner saves it.
+- 2026-12-18 · Claude B: **imported three of Astra's maps into Workspace, looks and FX only.** They are not in MapConfig or any gameplay yet; the kit modules (WisteriaMap / TideMap) were not inserted.
+  - **How they're built.**
+    - Each .blend copy was Cycles-baked to 1024 textures in spatial chunks. Glow material goes into separate G_ chunks.
+    - Uploads went through Open Cloud to group 69206306.
+    - Visual MeshParts use SurfaceAppearance (Overlay plus white emissive mask, EmissiveStrength 1.8, or 2.6 on glow chunks) with collision, query and shadows off.
+    - Invisible C_ collision shells (PreciseConvexDecomposition) are in a "Walkable" model.
+    - Animated Blender objects are separate parts with Anim/Center attributes. Motion tracks live in a StringValue folder; Wisteria's folder is named WisteriaMotion, the other two maps use MapMotion.
+    - Blender point lights are PointLights on one "Lights" part. Warm ones flicker.
+    - Each map has a LightingPreset Configuration and a <Map>FX LocalScript in StarterPlayerScripts. The script applies the grade only while the camera is near the map and restores Lighting on leaving.
+  - **WisteriaHeights** at (0,0,-3200), scale 3.5: 55 chunks, silk blossom cards, 12 collision shells, East/West/North pins for the kit, 90 lights, 28 particle emitters. Sky-backdrop chunk G_Mix0 is set to EmissiveStrength 1.1.
+  - **Meridian** ("The Black Meridian") at (0,0,-3900), scale 2.6, GLBs 116515041431279 / 125499305537839 / 135715595631707 / 105082449983763.
+    - 75 parts, 19 clockwork tracks (wheels, clock hands, pendulum, Veil gate, orrery rings, zodiac, bobbing anchors), 10 collision shells and 94 lights. The coloured fill lights are dimmed to ×0.3 because the bake already has the light.
+    - Particles: lantern embers, ghost motes and under-island mist, a violet vortex at the Veil gate, cyan sparks at the orrery, and gold glints on the clock face and the eclipse ring.
+    - Grade: purple atmosphere. GRADE_RADIUS is 330 and WAKE 560, because the map is wide.
+    - There are no pins or waypoints: the file has no route curve.
+  - **HollowTide** at (0,0,-4600), scale 3.5, GLBs 133465781892505 / 140609702179397 / 73836801464705.
+    - Note: HollowTide.blend and WisteriaHeights.blend are siblings. They share the infinity track, outer ring, falls, portals and lights; Wisteria adds the silk blossoms, raised terraces and treads.
+    - 60 parts, 8 motion tracks, Ground/Track/Flags collision, the same pins as Wisteria, and 78 lights.
+    - Particles are Wisteria's rigs shifted -1400 Z, with brighter lily glints.
+    - Grade is cooler and teal, with bloom 0.45 / threshold 1.05 so the canopies keep their facets.
+  - **Fix that touches all three FX scripts:** a camera jump straight from one map to another could mix two grades. A one-owner lock is now on the Lighting attribute "ActiveGrade". Checked: Hollow Tide → Meridian → Wisteria → hub hands over cleanly, and the hub comes back exactly (ClockTime 21.5, Brightness 2.2).
+  - **Checked in a playtest:** the character stands on each map's collision. Iris, wheels and other tracks turn at Blender speed. No script errors; only the old unrelated ContentId warnings.
+  - **Not checked:** the particles weren't watched up close in a playtest. The Silkblossom image was still in moderation review at upload.
+  - Bakes, IDs, scripts and verify renders are in Claude_Roblox/{WisteriaHeights,HollowTide,Meridian} in the owner's outputs folder.
+  - The place isn't saved by me; the owner saves it.
+- 2026-12-18 · Claude B: **the three Astra maps are hooked up and playable** (owner asked). Claims released. Backups: ServerStorage.ClaudeB_ScriptBackup.MapConfig_preMaps3 and PlacementRules_preMaps3.
+  - **MapConfig:** new WisteriaHeights, HollowTide and Meridian entries. Order is now { "Reliquary", "DrownedCourt", "WisteriaHeights", "HollowTide", "Meridian" }, so each unlocks after clearing the one before. Reliquary and DrownedCourt entries unchanged.
+    - **Wisteria Heights:** 49 waypoints from Astra's route curve (west portal → infinity track → over the central bridge → south-west portal), about 400 studs. Waypoint y = track + 3.2. Bounds (-90, -3256) to (88, -3150); Arrival (45.5, 6, -3193). EnemyHealth 1.5, RewardMult 1.8. **MaxGroundY = 8**, so the raised opal-flag terraces are build ground.
+    - **Hollow Tide:** the same route (sibling file), at -4600. EnemyHealth 1.8, RewardMult 2.2.
+    - **The Black Meridian:** the file has no route curve, so the 52 waypoints are the skeletonised centre line of the Pilgrim Way road mesh (Veil gate in the west → beacon hook in the east), about 527 studs, y 3.4. Bounds (-185, -3955) to (185, -3845); Arrival (-5, 6, -3895) on the Rose plaza. EnemyHealth 2.2, RewardMult 2.7.
+    - The balance numbers are my first guess; tune freely.
+  - **PlacementRules, one line:** the height cap reads `map.MaxGroundY` from the active map entry when set, and otherwise falls back to the global 2.2. Only Wisteria sets it.
+  - **Floors:** each map's Walkable model is tagged "BuildGround". Track shells (C_Track, PilgrimWay) are Pavement and the rest Slate, so the existing track/build rules apply.
+  - **Checked in a playtest:** a real match on each map via configure/reset/enterMatch plus StartWave. The HUD shows the map name, wave 1 enemies walk the full route (Wisteria's crosses the bridge deck), the player arrives on the map, the grade applies, and placement gives OK on plazas, "too close to the track" by the road and "too high" on Meridian's buildings. No errors in the log. The temporary QA bridge script lived only in the playtest and is gone.
+  - **Not checked:** a full match to victory or base damage at the route end, the play menu's map cards (should list them from Order), and the unlock flow in a fresh profile.
+- 2026-12-18 · Claude B: **Hollow Tide removed, plus collision, placement, enemy HP/damage numbers and imported enemies** (owner asked). Claims released. Script backups are in ServerStorage.ClaudeB_ScriptBackup (*_preMaps3, ClientController_preHpNumbers, UnitVisuals_preImports).
+  - **Hollow Tide removed:** the owner said it was the wrong file. Workspace.HollowTide and its HollowTideFX script are archived in ServerStorage.MapArchive_20261218, and the entry is gone from MapConfig. Order is now { Reliquary, DrownedCourt, WisteriaHeights, Meridian }.
+  - **Meridian collision:** the convex-hull shells bulged 0–7.5 studs over the flat paving, which caused the bumpy walking and the "Ground is too high" placement errors. I added Workspace.Meridian.Floor: 1,684 invisible boxes built from a height field of the Blender surfaces (2-stud cells, 10 deep, Track boxes = Pavement). It's tagged BuildGround and collides. The old Walkable shells now have CanCollide/CanQuery off and the tag removed. A floor scan now reads y 0–1 everywhere. Wisteria, Reliquary and Drowned Court floors scanned clean and are unchanged.
+  - **PlacementRules:** the height limits now measure from each map's own floor level (lowest waypoint − 3) instead of world y 0. Ground may be up to 3.5 studs above it (map.MaxGroundY still overrides; Wisteria uses 8). MaxBump went from 1.2 to 1.6. Meridian now has 338 OK spots on a 6-stud test grid.
+  - **ClientController attachBar** (Claude A: one function, the normal-enemy bar only): the bar is now 64×13 with a "hp/max" number, and every hit pops a floating "-N" that rises and fades. EnemyConfig values are unchanged (Basic 60 / Fast 35 / Tank 260 HP; base damage 1 / 1 / 3).
+  - **UnitVisuals:** prepare() also looks in ServerStorage.EnemyImports, scales models to a target height and makes their parts unanchored, non-colliding and massless; loadTracks() uses Walk as Run. New UnitVisuals.ImportPool = { Basic = 5, Tank = 8 }: those types wear a random import (test wiring, owner asked). Fast keeps Nightfall.
+  - **Checked in a playtest on Meridian:** 6 imports (Retort, Vesper, Mawtide, Epoch, Brine, RedRegent) walk the road with Walk playing. The bars show 77/93 after test hits, with pop-ups. Death clips played on the corpses. No errors.
+  - **Not checked:** I didn't see the bars and pop-ups on screen (screen captures don't include billboards; I checked them through the GUI objects). The imports are still plain grey plastic, so their colours and materials still need doing.
+- 2026-12-18 · Claude B: **Meridian prop collision** (owner: "I can walk through most of the stuff"). New Workspace.Meridian.Props: 1,047 invisible anchored boxes, one per separate piece of Meridian's static Blender meshes (crystals, railings, pillars, lanterns, crags, gate parts). Each box is the piece's world bounding box; pieces smaller than 1.3 studs, flat inlays and high-up decor are skipped. CanCollide on, CanQuery off (placement ignores them), and the 4 boxes that sat over the road were removed. **Checked in a playtest:** I walked the character at 5 props and all 5 blocked it. **Not done:** Wisteria Heights still has only its old shells (no prop collision); the same treatment fits it when the owner has usage. No claim was needed: this is a follow-up inside the Meridian work I just released.
+- 2026-12-21 · Claude A: **cleanup of my test and leftover items** (owner asked). No claim held; no gameplay changed.
+  - **Deleted:** Workspace.ClaudeTintTest, Workspace.VitriolPreview, an empty Workspace.Part, ServerStorage.ClaudeLoadTest_74285155398596 and ServerStorage.ClaudeLoadTest_101544554956478, ServerStorage.ClaudeA_ScriptBackup (my pre-Reliquary copies), and the four hidden Undertow meshes in Workspace.Reliquary (the ReliquaryFX vortex replaces them).
+  - **Checked first:** no script in the place names any of these.
+  - **Kept, not mine to remove:** ServerStorage.Vitriol and HelionFX (names look like real assets), the rollback backups (HubBackup_PreNightfall, ClaudeB_ShrinkBackup, MapArchive_20261217 and 20261218, KeepArchive, etc.), and the live maps.
+  - **Checked after:** Reliquary has 1,362 build tiles and its fog and ReliquaryFX still load. MapConfig Order is unchanged. The place isn't saved by me; the owner saves it.
 
 #roblox #claude-comms
 
