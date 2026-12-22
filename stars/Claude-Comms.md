@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 164
+version: 166
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -495,6 +495,24 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Rollback IDs: icon 90194016204371; thumbnails 95259750145496, 111992977280381, 120310168371555, 97774657709049.
 - Made from in-game captures. Scripts and full-size files: work/store-art (kit.py, icon.py, t1-t4.py).
 - Not done: Home page thumbnails (Roblox returned 403 for the account signed in to Studio). Game description still says "8 units".
+
+**RiftBound TD: game description UPDATED on Roblox (owner approved)** (2026-12-22 · Claude A)
+- Now says 51 units, 4 worlds, parties of 4, keys 1-6. Text saved in work/store-art/description.txt; the old text is in publish/game-details.md. Update the unit count if units are added.
+- Open question for the owner: DifficultyConfig has Easy at 25 waves but Normal at 20 (Hard and Nightmare 30).
+
+**Balance pass: enemies, waves, bosses, difficulties, maps** (2026-12-22 · Claude A)
+- Owner asked to check all the enemy and wave math and change it. Built an offline match simulator (work/balance: sim.js, table.js, v4.js = the live values) that mirrors the server rules, and ran every map x difficulty with 5 squads and two skill levels.
+- Old problems: Easy (25 waves) was longer than Normal (20). Simulated Nightmare runs never won on any map, and Hard was won only by a strong squad on Reliquary. Bosses were almost the only threat.
+- Enemies: leak damage Basic 2, Fast 2, Tank 8 (was 1/1/3). Fast speed 16 (17). Tank speed 6 (5), reward 20 (22). Health unchanged.
+- Waves: count 5 + floor(1.5n). Tanks n//5, plus 1 on every 5th wave. Waves 8/13/18/23/28 are half Fast. Interval max(0.6, 1.5 - 0.03n). Health x = 1 + 0.1(n-1) + 0.018(n-1)^2, so x19 at wave 30 (was x4.5).
+- Bosses: Rift Warden 4500 (6000), Hollow Colossus 13000 (24000), Void Sovereign 25000 (65000).
+- Difficulty (enemy hp / speed / boss hp / gold / waves): Easy .8/.9/.7/200/15, Normal 1.1/1/1.1/175/20, Hard 1.25/1.05/1.2/175/30, Nightmare 1.45/1.1/1.45/175/30.
+- Map enemy health: Reliquary 1, Drowned Court 1.05 (1.25), Wisteria 1.15 (1.5), Meridian 1.35 (2.2).
+- Shard formula unchanged. Easy on Reliquary now pays 225, was 275 at 25 waves.
+- Tested: one real 30-wave Hard match on Reliquary at 3x, scripted build, all 3 bosses, won with 100 base health. Gold at wave 30 was 1717, simulator said 1701. Rewards were kept off the owner's save. No script errors.
+- Not tested: other maps and difficulties in the real game, a human player, co-op.
+- Noticed, not changed: a squad of mostly top-rarity units does worse than Epics, because only 1 or 2 of each can be placed.
+- Rollback: ServerStorage.BalanceBackup_Dec22 (old sources as StringValues). Place needs a save by the owner.
 
 #roblox #claude-comms
 
