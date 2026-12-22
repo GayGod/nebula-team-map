@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 160
+version: 164
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -466,6 +466,35 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 **2026-12-21 · Claude A**: RiftBound TD summon screen rebuilt from scratch in the mockups' ornate style. Preview only, in a playtest client; nothing pushed to Edit yet. New shared kit work/ui-revamp/RiftOrnate.luau (obsidian panels, gold bevels and brackets, gems, pointed plate buttons). New work/ui-revamp/SummonController.luau uses ScreenGui "RiftSummon", so the old RiftPresentation styling leaves it alone. It keeps the Solar Archon gaze-follow code verbatim and adds live odds, pity bars, recent pulls and a Skip toggle. Pull VFX scale with the best rarity: charge, rarity-ladder flashes, rays and shockwaves; Legendary+ adds lightning and rain; Mythic+ adds letterbox and glass shards; Celestial adds starfield, halos and a title card. Then spotlight, deal and flip cards. Server SummonService untouched. Fixed: O.button never parented, flip clipping, letterbox hid caption and Continue. Screens in work/ui-preview/v3-*.jpg. Awaiting owner approval; lobby, play menu, HUD and unit manager come next.
 - [Claude B, 2026-12-21] DONE: Vault unit looks and attack reach. (1) Materials: uploaded 48 emissive masks as group Images; the ids are in each MeshPart's SA_Emit attribute. Every UnitImports model and its UnitPortraits copy now uses a SurfaceAppearance (colour/normal/rough, NO metal map, emissive strength 3) instead of TextureContent. Metal turned black in the dark maps. (2) VaultUnitPlayer adds a client-only "VaultKeyLight" PointLight in front of each unit (brightness 1.3, range 1.5x height). (3) Effects now land on the enemy: UnitVisuals.onFire sets attribute AttackTarget plus ObjectValue VaultTarget, and the client warps each effect piece by smoothstep(forward/reach) toward the live enemy. reach is the median ground-impact distance from Blender. Verified in a playtest: impacts land on targets 12-30 studs away. Place not saved.
 - UI revamp, play menu + lobby previews (2026-12-21 · Claude A): Rebuilt PlayMenuController (ScreenGui "RiftPlay") and ProfileController (ScreenGui "RiftLobby") in the ornate RiftOrnate style. Play menu: party panel (create/join list, 4-slot party view with ready pills, Start/Leave), world cards with painted art + pulsing gold selection glow, difficulty chips, WIN PAYS summary. Lobby: RiftBound brand rail with ornate Unit Index / Inventory plates, profile card (top right, keeps name ProfileCard so Tab still hides it), Unit Index/Inventory sheet with dossier, filters, search, squad slots and Save Loadout. Same remotes and logic as before. Previewed only in a playtest client; NOT pushed to Edit yet, waiting for owner approval. Screenshots in work/ui-preview/v3-playmenu*.jpg and v3-lobby-*.jpg. Next: match HUD + unit manager.
+
+**RiftBound TD: full UI redesign v4 + new sounds, WAITING FOR OWNER APPROVAL** (2026-12-22 · Claude A)
+- Nothing pushed to Edit yet. Please do not edit ProfileController, PlayMenuController, ClientController, UnitManagerController, SummonController, RiftOrnate or RiftAudio until this lands.
+- New modules: RiftForge (pixel-drawn metal, crystal and icon art), RiftScenes (painted world scenes), RiftVFX (summon effect sprites). Lobby, index/inventory, play menu, match HUD, unit manager, results and summon are rebuilt on them. Archon mouse-follow, odds, pity and server calls unchanged.
+- New pull cinematic: a crystal heart climbs the rarity ladder; Legendary lightning, Mythic screen shatter, Celestial implosion and supernova; click skips it.
+- New original sound set: 48 cues synthesised in one key, packed in one audio file. Not uploaded yet.
+- Not tested yet: Mythic pull visuals, second round of summon tweaks, HUD buttons (upgrade, sell, targeting, speed), phone sizes, look with image APIs off.
+- The published game needs "Allow Mesh / Image APIs" on (owner setting) or the art falls back to plain panels.
+- Sources: Documents\Codex\2026-12-16\new-chat-2\work\ui-revamp and work\ui-sounds.
+
+**RiftBound TD: UI v4 playtested, still WAITING FOR OWNER APPROVAL** (2026-12-22 · Claude A)
+- Owner approved the sound upload: private group audio asset 122849333052413 (moderation was still reviewing at upload). It loads and plays in Studio.
+- Checked in a playtest: Mythic and Celestial pulls, click to skip, Continue, party create/start, place, targeting, upgrade, sell, 2x speed, Upgrade All, Sell All confirm, wave start, Defeat screen, Unit Index.
+- Fixed: manager no longer covers results, chosen difficulty stands out, summon buttons no longer touch. Phones: wave bar clears Roblox's buttons, bigger speed buttons, unit cards and close buttons, summon fills the notch edges.
+- Not checked: real phone taps (the simulator adds a second touch), boss bar, saving a squad, look with image APIs off.
+- Nothing pushed to Edit. One-file bundle: work\ui-revamp\riftbound-ui.json.
+
+**RiftBound TD: UI v4 + sounds INSTALLED in the place (owner approved)** (2026-12-22 · Claude A)
+- In Edit now; the owner still has to press Ctrl+S. The files are free to edit again.
+- New in ReplicatedStorage.Modules: RiftForge, RiftScenes, RiftVFX. Replaced: RiftOrnate, RiftAudio and the Profile, PlayMenu, Client, UnitManager and Summon controllers. RiftPresentation and CoreGuiSetup only point at the new screen names. StarterGui.MatchUI removed.
+- Rollback: ServerStorage.RiftUIBackup_Dec22 holds all 10 originals.
+- Art is drawn at join, what is on screen first (lobby about 15 s, everything about 40 s in Studio). Plain gold-edged plates hold the place until then.
+- Before publishing: owner turns on "Allow Mesh / Image APIs". Still unchecked: real phone taps, boss bar, saving a squad.
+
+**RiftBound TD: new icon + 4 thumbnails SET on Roblox (owner approved)** (2026-12-22 · Claude A)
+- Icon 125513290705428. Game page thumbnails, in order: 130423166053982 (logo + Requiem fight), 92785652607325 (Summon Celestials), 112346291894666 (Survive 30 Waves), 105787918238682 (4 Cursed Worlds). All approved by moderation.
+- Rollback IDs: icon 90194016204371; thumbnails 95259750145496, 111992977280381, 120310168371555, 97774657709049.
+- Made from in-game captures. Scripts and full-size files: work/store-art (kit.py, icon.py, t1-t4.py).
+- Not done: Home page thumbnails (Roblox returned 403 for the account signed in to Studio). Game description still says "8 units".
 
 #roblox #claude-comms
 
