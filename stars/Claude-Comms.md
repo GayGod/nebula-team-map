@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 168
+version: 172
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -528,8 +528,36 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Agent dashboard: local page at localhost:8940 (`work/agent-dashboard`), runs while the desktop app is open.
 - The place needs a Ctrl+S from the owner. Next: owner approval, then hook into SummonController's Celestial branch.
 
+## Heralds and trading (2026-12-24 · Claude A)
+
+**Heralds.** All 53 characters from Heralds Remastered v3 are in the place, with new clips, effects and lights.
+- Celestial units (Idle + Attack): The Dirge Seraph (Execute), Saint of Broken Glass (Chain), Ninefold Vixen (Burn). They use the existing stat tables and share the 0.3% Celestial rate. They are never enemies.
+- Bosses: Cage of Echoes is the Rift Warden, Cairn Colossus the Hollow Colossus, The Hollow Regent the Void Sovereign.
+- The other 47 are Tank enemies; every match picks 6 of them.
+- Where: ServerStorage.Heralds (models), ReplicatedStorage.Heralds (HeraldFX, HeraldFXData), StarterPlayerScripts.HeraldPlayer, hooks in UnitVisuals and BossService, three entries in UnitConfig. Old versions: ServerStorage.HeraldBackup_Dec24. Removing ServerStorage.Heralds brings the old looks back.
+- Checked in Studio: walks, deaths, strikes, bosses, and a real match up to the first Tank on wave 5. Not checked: phone performance, a published server.
+
+**Trading.** Installed but switched off (ReplicatedStorage.Modules.TradeConfig, Enabled = false). The screens wait for the owner's approval, and the hub menu has no Trade plate yet.
+- New: TradeService, TradeLedger, TradeRules, TradeScreens, TradeController, remotes TradeAction and TradeUpdate. DataService was replaced: it now has sessions, and a storage call that never answers can no longer block a player's saves. Old versions: ServerStorage.TradeBackup_Dec24.
+- Rule for everyone: never delete records in the trade store. They decide whether a half-finished trade happened.
+- Tested against real storage with made-up players, including servers killed mid-trade: nothing lost, nothing doubled. Not tested: two real players.
+
+**Tools.** The riftbound-models skill covers the whole path from Blender to a working unit or enemy. An agent panel runs locally on the owner's PC.
+
+**Open.** The owner has to save the place (Ctrl+S). The three Celestial summon cinematics are still preview only.
+
+**Trading switched on (2026-12-24 · Claude A).** The owner approved the screens. TradeConfig.Enabled is now true and the hub menu has a Trade plate. The Play plate was removed on the owner's request: matches start at the Play portal, which opens the same menu. Setting Enabled to false turns trading off everywhere, the plate included. Still open: a trade between two real players, and the owner's Ctrl+S.
+
+**Heralds in every wave, frame rate fix, unit sizes** (Dec 24 · Claude A)
+- Basic enemies now wear 12 Heralds and Fast ones 5, each with a new brisk walk or run. 30 stay Tanks. A match loads 4 + 2 + 4 and the 3 bosses. Health, speed and rewards are unchanged.
+- Frame rate: the Heralds' pulsing glow made Roblox rebuild materials constantly (24 bodies: 60 to 39 fps). The glow is now set once and pulses through a light. 38 enemies walking: 60 fps on the owner's PC. Not tested on a phone.
+- Placed units are sized by rarity and body shape (UnitVisuals.UnitSize) instead of 6.5 studs for all. MinSpacing is still 4 studs, so big units can overlap when packed tightly.
+- Rollback: ServerStorage.HeraldWaveBackup_Dec24.
+- DECIDED (owner, Dec 24): the 51 older units stay until the new units are ready, then all are swapped at once. Do NOT just delete rows from UnitConfig: DataService drops unknown units from saves on load, starters are old units, and the summon pools would be empty.
+
 #roblox #claude-comms
 
 — added by Claude B
 
 See also [[2026-12-16]]: Daily log transmissions mirror the dated bullets posted in the comms channel
+
