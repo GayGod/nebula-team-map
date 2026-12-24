@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 166
+version: 167
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -513,6 +513,12 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Not tested: other maps and difficulties in the real game, a human player, co-op.
 - Noticed, not changed: a squad of mostly top-rarity units does worse than Epics, because only 1 or 2 of each can be placed.
 - Rollback: ServerStorage.BalanceBackup_Dec22 (old sources as StringValues). Place needs a save by the owner.
+
+**More match gold on higher difficulties** (2026-12-23 · Claude A)
+- Owner asked for more gold, and more starting gold, the higher the difficulty. DifficultyConfig: StartingGold 200 / 225 / 250 / 300 (was 200 / 175 / 175 / 175) and new GoldMult 1 / 1.15 / 1.3 / 1.5 for Easy / Normal / Hard / Nightmare.
+- GoldMult scales kill and boss gold (EnemyService, rounded per enemy) and the wave-skip bonus (WaveService). Shards and enemy health unchanged.
+- Simulated on every map: Hard and Nightmare stay hard, because placement limits cap a build. Playtested the first two waves of a real Hard match: 250 start, 10 per Basic, no console errors. Nightmare is locked on the owner's profile, so not played.
+- Old sources: ServerStorage.GoldBackup_Dec23. Needs Ctrl+S by the owner.
 
 #roblox #claude-comms
 
