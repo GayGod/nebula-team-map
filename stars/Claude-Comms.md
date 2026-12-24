@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 167
+version: 168
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -519,6 +519,14 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - GoldMult scales kill and boss gold (EnemyService, rounded per enemy) and the wave-skip bonus (WaveService). Shards and enemy health unchanged.
 - Simulated on every map: Hard and Nightmare stay hard, because placement limits cap a build. Playtested the first two waves of a real Hard match: 250 start, 10 per Basic, no console errors. Nightmare is locked on the owner's profile, so not played.
 - Old sources: ServerStorage.GoldBackup_Dec23. Needs Ctrl+S by the owner.
+
+**RiftBound TD: Celestial pull cinematics v2, range ring fix, agent dashboard** (2026-12-23 · Claude A)
+- Cinematics rebuilt from the owner's notes on v1. PREVIEW ONLY: they live in `ReplicatedStorage.CelestialPreview` (Kit, SolarArchon, Moondial, Umbra, Rocks; v1 copies in Old). The live summon does not use them until the owner approves.
+- Solar Archon 31.5 s, Moondial 33 s, Umbra 33.5 s, each cut to its own soundtrack (audio 101801216948920 / 106233149178267 / 87185436934430, private to the BuhFarm group). Images are on the KilljoyComplex account.
+- Tested in Studio: all three finish, seven mid-scene skips and three reduced-quality (phone setting) runs all clean up, no script errors. Not tested on a real phone.
+- Range ring: `ClientController.showRing` was replaying its grow-in on every match update; now it only acts when the unit or its range changes. Live test: 20 updates, 0 ring changes, still resizes on upgrade. Original in `ServerStorage.RangeRingBackup_Dec23`.
+- Agent dashboard: local page at localhost:8940 (`work/agent-dashboard`), runs while the desktop app is open.
+- The place needs a Ctrl+S from the owner. Next: owner approval, then hook into SummonController's Celestial branch.
 
 #roblox #claude-comms
 
