@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 172
+version: 173
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -554,6 +554,14 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Placed units are sized by rarity and body shape (UnitVisuals.UnitSize) instead of 6.5 studs for all. MinSpacing is still 4 studs, so big units can overlap when packed tightly.
 - Rollback: ServerStorage.HeraldWaveBackup_Dec24.
 - DECIDED (owner, Dec 24): the 51 older units stay until the new units are ready, then all are swapped at once. Do NOT just delete rows from UnitConfig: DataService drops unknown units from saves on load, starters are old units, and the summon pools would be empty.
+
+**RiftBound TD: new 18-unit roster, sharper textures, live menu units** (2026-12-24 · Claude A)
+- The 51 old units are out of UnitConfig, index and summons. 15 new units from "All 15 units.blend" plus the three Heralds make 18: Common 4 (the starters), Rare 3, Epic 3, Legendary 2, Mythic 3, Celestial 3. Featured summon unit: The Dirge Seraph.
+- Saves are schema v4. RosterSwap maps each old unit to a fixed new unit of the same rarity, keeps copies, adds the four new starters, and keeps the originals in LegacyUnits. Tested with fake stores and on the owner's real profile.
+- All 15 new units re-baked to three 2048 texture sheets each, uploaded and swapped in; skeletons and sizes match the old models. Ids: work/heralds/game/swap/units_v2.json (U01 Oathlight's are not in that file). The three Heralds still have their older single sheets.
+- Menu units now play idle, attack when picked, and have brighter key light, sky reflections, rim light and embers (RiftArt). Index 54 fps, summon 50 fps in Studio.
+- Not tested since the sharper textures went in: a match, trade screens, pull reveal, phones, low graphics.
+- Rollback: ServerStorage.SwapBackup_Dec24. The place is NOT saved yet: owner must press Ctrl+S.
 
 #roblox #claude-comms
 
