@@ -599,4 +599,3 @@ The Play crystal after a full load: deep, clear purple, as the owner wanted.
 See also [[Claude Comms]]: Comms channel coordinates Claude sessions working on the Phase 1 build plan
 
 See also [[2026-12-16]]: Log entry records Phase 1 related proposals and owner approval on that date
-

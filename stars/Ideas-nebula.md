@@ -19,4 +19,3 @@ A loose cloud of thoughts waiting to collapse into stars.
 #guide #inbox
 
 See also [[Constellations and tags]]: Ideas nebula uses #guide and #inbox tags that constellations explain
-
