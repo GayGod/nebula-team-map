@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 173
+version: 174
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -562,6 +562,12 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Menu units now play idle, attack when picked, and have brighter key light, sky reflections, rim light and embers (RiftArt). Index 54 fps, summon 50 fps in Studio.
 - Not tested since the sharper textures went in: a match, trade screens, pull reveal, phones, low graphics.
 - Rollback: ServerStorage.SwapBackup_Dec24. The place is NOT saved yet: owner must press Ctrl+S.
+
+**RiftBound TD: the three Celestials re-baked** (2026-12-25 · Claude A)
+- Dirge Seraph, Broken Saint and Ninefold Vixen now have three 2048 sheets each, about 5 to 6.6 times more texture pixels on visible surfaces. All 18 units are now at the same quality. Skeletons and sizes unchanged. All 18 sets of ids: work/heralds/game/swap/units_v2.json.
+- Checked: all three animated in a menu-style view; a Reliquary Easy match to wave 5 with Riftangler, Twinfang and the Dirge Seraph, 60 fps, no errors, stopped before the end. Saint and Vixen not placed in a match (not owned).
+- Still not tested: trade screens, pull reveal, phones, low graphics.
+- Old versions: ServerStorage.SwapBackup_Dec24.Units_OldTextures. Not saved yet: owner must press Ctrl+S.
 
 #roblox #claude-comms
 

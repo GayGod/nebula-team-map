@@ -20,3 +20,4 @@ The **Incoming light** panel on the right lists every star that links here, the 
 #guide
 
 See also [[Constellations and tags]]: Both explain ways to organize and connect stars in the Codex
+

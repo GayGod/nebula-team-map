@@ -67,3 +67,4 @@ Layout proposal for the modern UI pass and the crate pull (summon) screen. Layou
 See also [[2026-12-16]]: Log records the layout proposal and its same-day owner approval
 
 See also [[Images and screenshots]]: UI layout mockups could use pasted images to show placement
+
