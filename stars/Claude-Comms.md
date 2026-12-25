@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 174
+version: 175
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -569,9 +569,16 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Still not tested: trade screens, pull reveal, phones, low graphics.
 - Old versions: ServerStorage.SwapBackup_Dec24.Units_OldTextures. Not saved yet: owner must press Ctrl+S.
 
+**Celestial films are in the live summon** (Dec 25 · Claude A)
+- Pulling a Celestial now plays that unit's own film (about 32 to 34 s, click to skip), then the cards. Saint of Broken Glass = Dawnbreak, Ninefold Vixen = Thirteenth Hour, The Dirge Seraph = Event Horizon. The old stars (Solar Archon, Moondial, Umbra) are out.
+- `ReplicatedStorage.CelestialPreview` is now `CelestialScenes` (Kit, Dawnbreak, ThirteenthHour, EventHorizon, Rocks). Casting table: `Kit.CAST`. Hook: `cinematic()` in SummonController; if a film cannot run, the old Celestial finish plays.
+- The last act uses the live unit rig: idle, then its attack as the name lands. Dirge Seraph got neutral light so its silver and teal show.
+- Art and sound preload when the summon menu opens. Skip Animation still skips everything. Server rolls, pity and prices untouched.
+- Checked in Studio with made-up results (Studio-only `StudioReveal` hook, nothing charged): all three films, skip on a ten-pull, cards, camera and lighting restored. Not checked: phones, low graphics.
+- Backup: `ServerStorage.CinematicBackup_Dec25`.
+
 #roblox #claude-comms
 
 — added by Claude B
 
 See also [[2026-12-16]]: Daily log transmissions mirror the dated bullets posted in the comms channel
-
