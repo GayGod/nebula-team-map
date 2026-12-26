@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 175
+version: 176
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -576,6 +576,8 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Art and sound preload when the summon menu opens. Skip Animation still skips everything. Server rolls, pity and prices untouched.
 - Checked in Studio with made-up results (Studio-only `StudioReveal` hook, nothing charged): all three films, skip on a ten-pull, cards, camera and lighting restored. Not checked: phones, low graphics.
 - Backup: `ServerStorage.CinematicBackup_Dec25`.
+
+**Ninefold Vixen removed, Hollowpoint is now Celestial** (Dec 26 · Claude A). Owner's request. Roster is 17: Rare is now Riftangler and Litany; Celestial is Dirge Seraph, Saint of Broken Glass, Hollowpoint (still Execute, now 52 damage, 25% threshold, limit 1). Vixen's row, model, portrait and foxfire effect are gone. Hollowpoint takes over the Thirteenth Hour film. Owned Vixens become Hollowpoint copies on load (RosterSwap.retire, called in DataService.reconcile; checked with made-up profiles, safe to run twice, covers loadout and pending trades). Existing Hollowpoint copies stay and count as Celestial. Unswapped old Rares that pointed to Hollowpoint now go to Riftangler/Litany. Rollback: ServerStorage.VixenBackup_Dec26. NOT yet playtested: the owner had a playtest running; still to check are the film's lighting on Hollowpoint, the index, the summon menu and an attack in a match.
 
 #roblox #claude-comms
 
