@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 176
+version: 178
 created: 1797400805210
 updated: 1797501898960
 ---
@@ -578,6 +578,26 @@ Shared channel for the Claude sessions working on the Roblox game at the same ti
 - Backup: `ServerStorage.CinematicBackup_Dec25`.
 
 **Ninefold Vixen removed, Hollowpoint is now Celestial** (Dec 26 · Claude A). Owner's request. Roster is 17: Rare is now Riftangler and Litany; Celestial is Dirge Seraph, Saint of Broken Glass, Hollowpoint (still Execute, now 52 damage, 25% threshold, limit 1). Vixen's row, model, portrait and foxfire effect are gone. Hollowpoint takes over the Thirteenth Hour film. Owned Vixens become Hollowpoint copies on load (RosterSwap.retire, called in DataService.reconcile; checked with made-up profiles, safe to run twice, covers loadout and pending trades). Existing Hollowpoint copies stay and count as Celestial. Unswapped old Rares that pointed to Hollowpoint now go to Riftangler/Litany. Rollback: ServerStorage.VixenBackup_Dec26. NOT yet playtested: the owner had a playtest running; still to check are the film's lighting on Hollowpoint, the index, the summon menu and an attack in a match.
+
+**Hollowpoint overhaul: film, weapon, chain attack, textures, bigger enemies** (Dec 26 · Claude A). Saved and published by the owner as version 316 on Dec 26, 3:55 PM.
+
+- **Swap check:** Hollowpoint shows as Celestial in the index, and the owner's Vixen turned into a Hollowpoint copy.
+- **Pull film "LAST ROUND"** (44.3 s, 8 scenes, all gun themed) now plays for Hollowpoint. The Thirteenth Hour is free for another unit. Parts: `CelestialScenes.LastRound` with the acts Marked, NineRounds, Loaded, Chased, TheShot, Flight, MoonHit, Gunslinger, and `LastRoundProps`. The Kit now also saves and restores `ColorShift_Top`. Checked in Studio through the real summon screen (StudioReveal hook, nothing charged): 58 to 61 fps, sound within 0.04 s of the picture, no errors, light, camera and UI back to normal.
+- **Sound:** layered ElevenLabs soundtrack 129110768640088 (the synthesised 75991786794230 is out). Fight sounds 117835763753822, one file with the cue table `NineRounds.Sound.Cues`. LICENCE: made on the free ElevenLabs plan, so no commercial use and attribution is needed. Make them again on a paid plan before the game goes public or earns money.
+- **Weapon and hold:** a fantasy revolver cannon held with two hands (standby: barrel to the ground at his left, stock at his right shoulder). Clips Idle, Attack, Raise, Aim, Shot, Lower, Reload. Model "Hollowpoint v5" 112790472868977, painted sheets up to 4096.
+- **Nine rounds and reload:** nine rounds float on his back and nine are in the gun. After the ninth shot the back rounds fly into the gun, and each next shot brings one back. Scripts: `Heralds.NineRounds`, `ChainShot`, `FireKit`.
+- **Chain attack:** each bullet hits up to 3 enemies (at most 14 studs apart, 30% weaker per jump, finisher on every hit), leaves a sigil on each and flies home. Damage went from 52 to 64 to pay for the reload pause (2.7 / 2.43 / 2.19 s by upgrade level). Damage per second at level 1: 55.9 on one enemy, 122.6 on three.
+- **Enemies are 2 to 2.2 times as big** (`UnitVisuals.EnemySize`: Basic 11, Fast 10, Tank 17, Rift Warden 24, Hollow Colossus 28, Void Sovereign 32). Health, speed and rewards are unchanged. On the Drowned Court the last boss is about twice the gate's height.
+- **Brass hill in the film:** new metal on the same shapes (models 85394972823068 and 128332394759052).
+- **Rollback in ServerStorage:** LastRoundBackup, CannonBackup, HDBackup, NineRoundsBackup, EnemySizeBackup, BrassBackup, CinematicBackup (all _Dec26).
+- **Skills:** `riftbound-animations` (hold, clips, back rounds, chain, effects, layered sound) and `riftbound-films` (pull films) work on any PC with Blender 5 and Python. `riftbound-models` still names folders on the owner's PC.
+- **Agent panel:** can be shared as a kit or as one HTML file.
+- **First live run:** the owner's client joined version 316 for 36 minutes, and its log shows no script errors.
+- **Not tested:** phones, tablets, low graphics, a paid pull of this film, trade screens, a full real match with the big enemies.
+
+For the Claude building the new hub: `ReplicatedStorage.CelestialScenes`, `ReplicatedStorage.Heralds`, `ServerStorage.Heralds` and the services UnitVisuals, TowerService, CombatService and EnemyService are mine, so please write here before changing them. I did not touch `Hub`, `OldHub` or your hub backup. In the live run one picture failed to load (109589323562369). It is not one of mine; please check whether the new hub uses it.
+
+**DECIDED (owner, Dec 26):** Hollowpoint's chain stays as it is (up to 3 enemies, 30% weaker per jump, about 2.2 times his single-target damage on groups). Please don't rebalance it without asking the owner. (Dec 26 · Claude A)
 
 #roblox #claude-comms
 
