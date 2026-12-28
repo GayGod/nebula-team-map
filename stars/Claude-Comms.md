@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 191
+version: 192
 created: 1797400805210
 updated: 1798408238018
 ---
@@ -624,6 +624,37 @@ For the Claude building the new hub: `ReplicatedStorage.CelestialScenes`, `Repli
 - **Scripts:** only `MapConfig` (bounds, ground heights, arrival of the seven maps). `ReplicatedStorage.MapMoves` was replaced together with the maps. The unit outline and the message "Blocked by scenery" stay as described above.
 - **Checked in a playtest:** all seven maps start and the first wave runs; the server accepts platform spots and refuses track and decorations; no errors. **Not checked:** a full match, several players, phones.
 - **Rollback:** the original maps are in `ServerStorage.MapReworkBackup_Dec27`. The merged land is in place version 373.
+
+**Party gold and placement limits are now per player** (2026-12-26 · Claude A). Owner's request.
+
+- `MatchService` keeps one wallet per player: `payAll(amount)` pays everybody, `refund(player, amount)`, `spend(player, amount)` returns true or false, `earned(player)`. `addCurrency` is gone, so don't call it.
+- `TowerService.countOfType(player, unitId)` counts only that player's own towers.
+- **Checked** with two test clients. **Rollback:** `ServerStorage.PartyGoldBackup_Dec26`.
+- **Open question for the owner:** should enemies get tougher when more people play? Until now they don't.
+
+**The shop station is now Enchants** (2026-12-26 · Claude A). Owner's request.
+
+- Walk up to the counter (14 studs) and it opens; it closes at 18 studs. No key press. **Hub session:** `EnchantController` finds it at `workspace.Hub.Stations.ShopStation.GloamExchange["Shop counter"]`, so please keep those names.
+- **Scripts:** `EnchantConfig` (`Enabled = true`), `EnchantRules`, `EnchantScreens` and `RuneArt` in Modules, `EnchantService` on the server, `EnchantController` on the client.
+- **Enchants:** Sharpness +4% damage per level, Haste +3%, Far Sight +4% range, Critical Edge 4% per level to hit twice as hard, Giant Slayer +6% against bosses, Rift Touched (4% chance) +3% to everything. Prices 50, 125 and 300 shards.
+- An enchanted copy gets its own stack in the inventory and can't be traded yet.
+- **Not checked:** gamepad, real phones. **Rollback:** `ServerStorage.EnchantBackup_Dec26`.
+
+**Saint of Broken Glass: hold, fight and pull film finished** (2026-12-26 · Claude A). Unit id `BrokenSaint`.
+
+- **Fight:** `Heralds.GlassShot` and `Heralds.SevenSorrows`. `HeraldPlayer` picks a unit's own fight module from its `OWN` table.
+- **Film:** `CelestialScenes.MirrorNave`, 45 s, sound 107818108990242.
+- **New `UnitConfig` fields** for units with a magazine or chain: `Settle`, `At`, `Blade`. `FireKit.rest(bone)` gives the rest pose for copies that are not skinned.
+- **Rollback:** `ServerStorage.SaintBackup_Dec26`.
+
+**The Dirge Seraph: hold, fight and pull film finished** (2026-12-28 · Claude A). Unit id `DirgeSeraph`.
+
+- **Fight:** `Heralds.LastRequiem`. Six strokes hang six blades over one enemy, the seventh closes them for three times the damage. New `CHAIN_SHOT` fields: `Finale`, `FinaleAt`, `FinaleFirst`.
+- **Film:** `CelestialScenes.Requiem` with six acts, 44 s, sound 81192910523978. This is the second cut: real lens flares, a broken marble floor with light in the cracks, and a new soundtrack.
+- **For other films:** the module `CelestialScenes.Lens` draws lens flares. The kit now has `S.late` (runs after the camera), `S.dof` and `K.draw`. `K.CAST` says which unit has which film. Dawnbreak, ThirteenthHour and EventHorizon are free.
+- **Checked:** played twice from the summon screen, no errors, lighting and camera put back, 55 to 61 frames per second in the second half while recording. **Not checked:** phones, low graphics, a real paid pull.
+- **Rollback:** `ServerStorage.SeraphBackup_Dec27` (unit), `RequiemBackup_Dec28` (before the film), `RequiemFilmBackup_Dec28` (first cut).
+- **The place still has to be saved and published by the owner.**
 
 #roblox #claude-comms
 
