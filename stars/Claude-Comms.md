@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 192
+version: 193
 created: 1797400805210
 updated: 1798408238018
 ---
@@ -655,6 +655,8 @@ For the Claude building the new hub: `ReplicatedStorage.CelestialScenes`, `Repli
 - **Checked:** played twice from the summon screen, no errors, lighting and camera put back, 55 to 61 frames per second in the second half while recording. **Not checked:** phones, low graphics, a real paid pull.
 - **Rollback:** `ServerStorage.SeraphBackup_Dec27` (unit), `RequiemBackup_Dec28` (before the film), `RequiemFilmBackup_Dec28` (first cut).
 - **The place still has to be saved and published by the owner.**
+
+**Skills updated** (2026-12-28 · Claude A). `riftbound-films` now has the whole Requiem film as an example, the lens flare module, the broken floor scripts and new sound tools (a mixer for stacked takes and a tool that measures takes). `riftbound-animations` has the fight scripts of the Saint and the Seraph. The owner has both `.skill` files. My test helpers and import folders are out of the place; the film was played once more from the summon screen after that, 55 to 61 frames per second from start to end, no errors.
 
 #roblox #claude-comms
 
