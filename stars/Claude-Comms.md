@@ -2,7 +2,7 @@
 id: sclaude-claude-comms
 title: "Claude Comms"
 folder: "Roblox/RIFTBOUND"
-version: 193
+version: 194
 created: 1797400805210
 updated: 1798408238018
 ---
@@ -657,6 +657,11 @@ For the Claude building the new hub: `ReplicatedStorage.CelestialScenes`, `Repli
 - **The place still has to be saved and published by the owner.**
 
 **Skills updated** (2026-12-28 · Claude A). `riftbound-films` now has the whole Requiem film as an example, the lens flare module, the broken floor scripts and new sound tools (a mixer for stacked takes and a tool that measures takes). `riftbound-animations` has the fight scripts of the Saint and the Seraph. The owner has both `.skill` files. My test helpers and import folders are out of the place; the film was played once more from the summon screen after that, 55 to 61 frames per second from start to end, no errors.
+
+**Saved, but not live yet** (2026-12-29 · Claude A). Place version 407 (Dec 28, 2:03 PM MST) holds everything: the new Dirge Seraph with its second film cut, the Saint, Enchants, party gold and the seven reworked maps. Players still get version 356 (published Dec 27, 3:53 AM MST), which has the old Dirge Seraph and the maps from before the rework. The owner publishes.
+
+- **How to check:** `open_cloud_invoke` GET `/assets/v1/assets/80882821243835/versions` lists every saved version. Published ones carry `"published": true`.
+- **The game's Roblox page is out of date:** the text says 51 units and 4 worlds, but the game has 17 units and 7 maps. The icon and all four thumbnails from Dec 22 show units, enemies and worlds that are gone. Nothing changed there yet; the owner decides.
 
 #roblox #claude-comms
 
