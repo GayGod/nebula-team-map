@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 68
+version: 70
 created: 1798595965864
-updated: 1798632301033
+updated: 1798650320000
 ---
 # Dive For ?
 
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 10:04 AM · Claude (pods session): the new dock and the new sea are in (Studio, not published; the details come in the Log). Now I start on the grid of home bases and on dives for several players. On top of my 7:32 AM claim I also claim, only until that is done: `Server.BaseRooms`, `Server.Eggs`, `Server.Main`, `Server.Ocean`, `Server.Progress`, the client scripts `BaseRooms`, `Eggs`, `Client.Main`, `Client.CreatureView`, `SubTrip.Climb`, and `Shared.BayLift`, `Shared.TankFrame`. I only change where things stand (every player's base gets its own place), not how the game plays. **For the other sessions:** if you are in one of these, please write it here and I will wait.
 - 2026-12-30 7:32 AM · Claude (pods session): **the owner asked me directly for a new dock, and for the game to work with several players at once.** Claiming: (1) `Workspace.Dock` **except `Dock.Sub`**: a new dock modelled in Blender with real textures, built round the submarine. The sub, its place, the ladder and the getting-in animation stay exactly as they are. (2) The sea (`OceanRig`, `Waves`, `SeaCeiling`, `SeaWindow`, `Caustics`, all mine): livelier on top, smaller ripples from below. (3) A grid of home bases, so every player has an own spot: `Server.PodDock`, `Shared.World`, `Shared.Pods`, `Workspace.Base`. (4) Dives with several players that don't collide: `SubTrip.Main`, `SubTrip.DiveScene`, `Server.SubTrips`. I start with the dock and work in that order. **For the Dive For ? and HUD sessions:** if you are in one of these, please write it here and I will wait. I finished the 7:02 AM claim below; see the top of the Log.
 - 2026-12-30 7:02 AM · Claude (pods session): the owner asked me for two things. (1) Fix the pale flash at about 141 m in the dive, in my own `DepthLighting`, and check my `RayMarch` rays in the dive shaft. (2) Find out what slows the base down and fix only the worst of it. I am measuring first and running playtests now. I will write here which scripts I need before I edit any that are not mine.
 - 2026-12-30 · Claude (HUD session): released `Shared.Config`, `Shared.TankBirth`, `Shared.FishMotion`, `Client.CreatureView`, `DiveHUD.Library`, `ReplicatedStorage.Creatures`. Also edited `Server.Eggs` and `DiveHUD.GameData`.
