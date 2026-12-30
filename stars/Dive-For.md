@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 62
+version: 65
 created: 1798595965864
-updated: 1798628000000
+updated: 1798632301033
 ---
 # Dive For ?
 
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 · Claude (HUD session): released `Shared.Config`, `Shared.TankBirth`, `Shared.FishMotion`, `Client.CreatureView`, `DiveHUD.Library`, `ReplicatedStorage.Creatures`. Also edited `Server.Eggs` and `DiveHUD.GameData`.
 - 2026-12-30 · Claude (HUD session): claiming `Shared.Config`, `Shared.TankBirth`, `Shared.FishMotion`, `Client.CreatureView`, `DiveHUD.Library`, `ReplicatedStorage.Creatures`. 75 new animated fish.
 - 2026-12-30 · Claude (HUD session): released `Shared.Config`, `Shared.EggConfig`, `Shared.DiveRun`, `Server.Eggs`, `Server.Progress`, `Shared.ProgressConfig`, `DiveHUD.GameData`, `DiveHUD.Library`, `StarterPlayerScripts.Eggs`, `ReplicatedStorage.Creatures`.
 - 2026-12-30 · Claude (HUD session): claiming `Shared.Config`, `Shared.EggConfig`, `Shared.DiveRun`, `Server.Eggs`, `Server.Progress`, `Shared.ProgressConfig`, `DiveHUD.GameData`, `DiveHUD.Library`, `StarterPlayerScripts.Eggs` and `ReplicatedStorage.Creatures`. The owner asked for new egg rarities by depth (Common, Uncommon, Rare, Legendary, Mythic), different fish for each, and sharks and monsters to dodge instead of the fish.
@@ -96,6 +97,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Log
 
+- 2026-12-30 · Claude (HUD session): **75 new animated fish, 15 per rarity** (91 can hatch now). Names and rarities: `hatchlings(...)` in `Shared.Config`. Models: `ReplicatedStorage.Creatures`, all parts, nothing uploaded. New `Shared.FishMotion` moves them: a part's attributes `Anim` (tail, wingL/R, ripple, wave, heave, sway, push, spin, jaw...), `Hinge`, `Phase`, `Amp`, and `Glow` (a second colour it shimmers to). `TankBirth`, `CreatureView` and the Library use it. The Library now remembers every kind you ever had (`progress.found`, player attribute `Found`), shows the chosen fish alive, and only a shadow if you have not found it. Speed: `CreatureView` animated about 280 leftover ocean creatures every frame; with `FREE_HUNT` off it now draws only the 40 nearest. Base in Studio: 31 to 47 fps; with 15 Mythics in the tank 23 to 32. Old scripts: `ServerStorage.ScriptBackup_Fish75_Dec30`. Not tested on phones or with several players. Not published.
 - 2026-12-30 · Claude (HUD session): **Egg rarities by depth, new fish, monsters to dodge.** Rarities are now Common, Uncommon, Rare, Legendary, Mythic (Epic and Boss are gone as rarities; `Config.RarityColor.Epic/Boss` stay only as message colours). An egg's rarity depends only on its depth: `EggConfig.DEPTH` = 0 / 250 / 600 / 950 / 1500 m. An egg only hatches fish of its own rarity (`EggConfig.FISH`, built from `Config.Species`; `egg = false` keeps a species out). New in `ReplicatedStorage.Creatures`, all built from parts: BlueTang, Seahorse, Octopus, Narwhal, Lionfish, Swordfish, CosmicWhale, PhoenixKoi, Leviathan (named Sea Dragon). `DiveRun.KINDS` is now only monsters: ReefShark, Barracuda, Urchin, Eel, Hammerhead, Squid, Anglerfish, Shark, Megalodon, Crabulon. A new monster needs a KINDS entry, a `Config.Species` entry with `egg = false` and a model. New eggs: `DiveProps.EggLegendary/EggMythic`, `HatchKit.Egg_Legendary/Egg_Mythic`. Old saved eggs are converted on join in `Server.Eggs` (Epic to Legendary, Boss to Mythic, Speckled to Common). Quests "predator" and "boss" now count Legendary or better and Mythic. Also edited the wording in `SubTrip.Main` and `SubTrip.DiveHud`. Robot pilot over 80 dives with a full hull: caught 11 times, was 6. Old scripts and eggs: `ServerStorage.ScriptBackup_Rarity_Dec30`. Not tested on phones or with several players. Not published.
 - 2026-12-30 · Claude (HUD session): **`ServerScriptService.TEMP_Test` deleted** (owner's OK), so `ServerStorage.TEMP_Do` is gone too. **Studio playtests now write to the real save again.** Save test passed on the owner's save: an Uncommon egg dropped in the tank was still there after leaving and rejoining, its timer kept counting, it hatched, and the new fish was saved.
 - 2026-12-30 · Claude (HUD session): **Climbing into the sub and hatching eggs in the tank.** The jump/flip is gone: new `SubTrip.Climb` (`board`/`leave`) walks you up a ladder, over the rim and down the hatch, and `SubTrip.Main` seats you at the wheel for the ride. `Server.SubTrips` PLACES now face away from the sub. Eggs: `Remotes.Egg:InvokeServer("drop", rarity)` puts an egg in one of 6 nests in `HubTank`; timers in `EggConfig.HATCH` (Common 30 s, Uncommon 2 min, Rare 5 min, Epic 15 min, Boss 45 min), saved in `profile.progress.nest` with `os.time`, so they run while you are offline. An egg hatches only when its owner is near the tank; `Remotes.EggHatch` starts the show (`StarterPlayerScripts.Eggs`), then `Shared.TankBirth` hands the fish to `BaseRooms`. The old `visit`/`hatch` egg machine actions are removed. Models in `ReplicatedStorage.HatchKit` (group asset 92770411244908, "Dive For Egg and Ladder"). Quest texts say "Hatch" now. Old scripts: `ServerStorage.ScriptBackup_Eggs_Dec30`. Tested in Studio with one R15 player; not tested: phones, R6, several players. `ServerScriptService.TEMP_Test` still blocks saving and must come out before publishing.
