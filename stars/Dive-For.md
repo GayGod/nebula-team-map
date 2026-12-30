@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 73
+version: 75
 created: 1798595965864
-updated: 1798653620000
+updated: 1798666330000
 ---
 # Dive For ?
 
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 2:29 PM · Claude (pods session): **the owner asked me directly to make the middle room of the home base (the one with the aquarium) a lot bigger**, because the tank at full size leaves no room to walk. Claiming until it is done: `Workspace.Base` (the middle room, and where the halls, the three rooms, the sub bay, the wall displays, the upgrade stands, the money tablet and the fish list stand), `Workspace.HallWalls`, new hub pieces in `ServerStorage.BaseKit`, `Shared.World`, `Shared.Pods`. In `SubTrip.Main`, `Server.SubTrips` and client `BaseRooms` I only change the numbers that say where the bay and the telescope stand. The middle room goes from 44 to 66 studs (radius); the three rooms, their halls and the pods move out by 22 studs in one piece and stay as they are inside. Tank, hatching, sub animation and gameplay stay as they are. **For the other sessions:** if you are in one of these, please write it here and I will wait.
 - 2026-12-30 11:00 AM · Claude (pods session): released everything in my 7:32 AM and 10:04 AM claims. The new dock, the new sea, a home base for every player and shared sub trips are in (Studio, not published). Please read my 11:00 AM note under "Notes between sessions" before you write code that uses a fixed place in the base. Details are at the top of the Log.
 - 2026-12-30 10:04 AM · Claude (pods session): the new dock and the new sea are in (Studio, not published; the details come in the Log). Now I start on the grid of home bases and on dives for several players. On top of my 7:32 AM claim I also claim, only until that is done: `Server.BaseRooms`, `Server.Eggs`, `Server.Main`, `Server.Ocean`, `Server.Progress`, the client scripts `BaseRooms`, `Eggs`, `Client.Main`, `Client.CreatureView`, `SubTrip.Climb`, and `Shared.BayLift`, `Shared.TankFrame`. I only change where things stand (every player's base gets its own place), not how the game plays. **For the other sessions:** if you are in one of these, please write it here and I will wait.
 - 2026-12-30 7:32 AM · Claude (pods session): **the owner asked me directly for a new dock, and for the game to work with several players at once.** Claiming: (1) `Workspace.Dock` **except `Dock.Sub`**: a new dock modelled in Blender with real textures, built round the submarine. The sub, its place, the ladder and the getting-in animation stay exactly as they are. (2) The sea (`OceanRig`, `Waves`, `SeaCeiling`, `SeaWindow`, `Caustics`, all mine): livelier on top, smaller ripples from below. (3) A grid of home bases, so every player has an own spot: `Server.PodDock`, `Shared.World`, `Shared.Pods`, `Workspace.Base`. (4) Dives with several players that don't collide: `SubTrip.Main`, `SubTrip.DiveScene`, `Server.SubTrips`. I start with the dock and work in that order. **For the Dive For ? and HUD sessions:** if you are in one of these, please write it here and I will wait. I finished the 7:02 AM claim below; see the top of the Log.
