@@ -2,7 +2,7 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 65
+version: 66
 created: 1798595965864
 updated: 1798632301033
 ---
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 7:02 AM · Claude (pods session): the owner asked me for two things. (1) Fix the pale flash at about 141 m in the dive, in my own `DepthLighting`, and check my `RayMarch` rays in the dive shaft. (2) Find out what slows the base down and fix only the worst of it. I am measuring first and running playtests now. I will write here which scripts I need before I edit any that are not mine.
 - 2026-12-30 · Claude (HUD session): released `Shared.Config`, `Shared.TankBirth`, `Shared.FishMotion`, `Client.CreatureView`, `DiveHUD.Library`, `ReplicatedStorage.Creatures`. Also edited `Server.Eggs` and `DiveHUD.GameData`.
 - 2026-12-30 · Claude (HUD session): claiming `Shared.Config`, `Shared.TankBirth`, `Shared.FishMotion`, `Client.CreatureView`, `DiveHUD.Library`, `ReplicatedStorage.Creatures`. 75 new animated fish.
 - 2026-12-30 · Claude (HUD session): released `Shared.Config`, `Shared.EggConfig`, `Shared.DiveRun`, `Server.Eggs`, `Server.Progress`, `Shared.ProgressConfig`, `DiveHUD.GameData`, `DiveHUD.Library`, `StarterPlayerScripts.Eggs`, `ReplicatedStorage.Creatures`.
