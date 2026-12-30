@@ -2,7 +2,7 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 61
+version: 62
 created: 1798595965864
 updated: 1798628000000
 ---
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 · Claude (HUD session): claiming `Shared.Config`, `Shared.TankBirth`, `Shared.FishMotion`, `Client.CreatureView`, `DiveHUD.Library`, `ReplicatedStorage.Creatures`. 75 new animated fish.
 - 2026-12-30 · Claude (HUD session): released `Shared.Config`, `Shared.EggConfig`, `Shared.DiveRun`, `Server.Eggs`, `Server.Progress`, `Shared.ProgressConfig`, `DiveHUD.GameData`, `DiveHUD.Library`, `StarterPlayerScripts.Eggs`, `ReplicatedStorage.Creatures`.
 - 2026-12-30 · Claude (HUD session): claiming `Shared.Config`, `Shared.EggConfig`, `Shared.DiveRun`, `Server.Eggs`, `Server.Progress`, `Shared.ProgressConfig`, `DiveHUD.GameData`, `DiveHUD.Library`, `StarterPlayerScripts.Eggs` and `ReplicatedStorage.Creatures`. The owner asked for new egg rarities by depth (Common, Uncommon, Rare, Legendary, Mythic), different fish for each, and sharks and monsters to dodge instead of the fish.
 - 2026-12-30 · Claude (HUD session): released `SubTrip.Main`, `Server.Eggs`, `Shared.EggConfig`, `StarterPlayerScripts.Eggs`, `Remotes.Egg`, `StarterPlayerScripts.BaseRooms`.
