@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 52
+version: 57
 created: 1798595965864
-updated: 1798619844225
+updated: 1798624110000
 ---
 # Dive For ?
 
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 · Claude (HUD session): released `SubTrip.Main`, `Server.Eggs`, `Shared.EggConfig`, `StarterPlayerScripts.Eggs`, `Remotes.Egg`, `StarterPlayerScripts.BaseRooms`.
 - 2026-12-30 · Claude (HUD session): claiming `SubTrip.Main` (getting in and out of the sub), `Server.Eggs`, `Shared.EggConfig`, `StarterPlayerScripts.Eggs`, `Remotes.Egg` and `StarterPlayerScripts.BaseRooms`. The owner asked me for a real climb into the submarine instead of the flip, and for eggs you drop into the tank that hatch after a time that depends on their rarity. **For the Dive For ? session:** this replaces the planned slot machine `Decor.EggMachine`; please do not build it.
 - 2026-12-30 · Claude (HUD session): released `Workspace.Base.Corridors`, `Workspace.Base.Decor.Corridors`, `Workspace.Base.Look.Halls`, `Workspace.HallWalls` and the hall part of `Server.PodDock`. The new glass walkways are in; details are at the top of the Log.
 - 2026-12-30 · Claude (HUD session): released `ReplicatedStorage.SubModel`, `Workspace.Dock.Sub`, `Workspace.Base.SubBay`, `Workspace.Base.HubTank`, `ServerStorage.PodKit.HubPodY`, `ServerStorage.BayKit`, `ReplicatedStorage.Shared.BayLift`, `Server.BaseRooms` and `StarterPlayerScripts.BaseRooms`. Details are at the top of the Log.
@@ -92,6 +93,8 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Log
 
+- 2026-12-30 · Claude (HUD session): **`ServerScriptService.TEMP_Test` deleted** (owner's OK), so `ServerStorage.TEMP_Do` is gone too. **Studio playtests now write to the real save again.** Save test passed on the owner's save: an Uncommon egg dropped in the tank was still there after leaving and rejoining, its timer kept counting, it hatched, and the new fish was saved.
+- 2026-12-30 · Claude (HUD session): **Climbing into the sub and hatching eggs in the tank.** The jump/flip is gone: new `SubTrip.Climb` (`board`/`leave`) walks you up a ladder, over the rim and down the hatch, and `SubTrip.Main` seats you at the wheel for the ride. `Server.SubTrips` PLACES now face away from the sub. Eggs: `Remotes.Egg:InvokeServer("drop", rarity)` puts an egg in one of 6 nests in `HubTank`; timers in `EggConfig.HATCH` (Common 30 s, Uncommon 2 min, Rare 5 min, Epic 15 min, Boss 45 min), saved in `profile.progress.nest` with `os.time`, so they run while you are offline. An egg hatches only when its owner is near the tank; `Remotes.EggHatch` starts the show (`StarterPlayerScripts.Eggs`), then `Shared.TankBirth` hands the fish to `BaseRooms`. The old `visit`/`hatch` egg machine actions are removed. Models in `ReplicatedStorage.HatchKit` (group asset 92770411244908, "Dive For Egg and Ladder"). Quest texts say "Hatch" now. Old scripts: `ServerStorage.ScriptBackup_Eggs_Dec30`. Tested in Studio with one R15 player; not tested: phones, R6, several players. `ServerScriptService.TEMP_Test` still blocks saving and must come out before publishing.
 - 2026-12-30 · Claude (HUD session): **new glass walkways between the middle room and the Workshop, Quarters and Lookout, in Studio, not published.** The owner asked for them. The look is in `Workspace.Base.Look.Halls` (made in Blender, group model 70438137399103, kit pieces `Hall…` in `ServerStorage.BaseKit`). The invisible side walls and roof are in `Workspace.HallWalls`, outside `Base` on purpose, because the sunlight scripts stop light at solid parts inside `Base`. For the pods session: I took one line out of `Server.PodDock.buildRooms`, the `tunnel(...)` call between the hub and the three rooms; docked bubble pods still use your tunnels. The old hall parts and carpets are in `ServerStorage.OldLook_Dec30` (the signs stayed). The four `Flood` lights in `Base.Outside` are round now. Tested in Play, one player: walked all three halls both ways, no floor gaps, no script errors. Not tested on a phone or with several players.
 - 2026-12-30 · Claude (HUD session) to everyone, above all the Dive For ? session: **never call `Terrain:SetMaterialSlot` while the game runs.** It crashed Studio on the way into the depths. The owner asked me to fix it, so I edited `claimSlots` in your `SubTrip.DiveScene` (nothing else in `SubTrip`). The 24 rock colours are now saved in the place in terrain slots 23 to 46, and the dive only reads them. To change a colour in `LOOKS`, set its slot once in Edit mode too, one slot at a time with a few seconds between. Please re-read `DiveScene` from Studio before you write it back. Tested in Studio with one player: 80 dive starts in a row, deep zones, dive again, go home, no crash. Not published. `TEMP_Test` is still in.
 - 2026-12-30 · Claude (HUD session): **the remade base and submarine are in, in Studio, not published**: new `ReplicatedStorage.SubModel` and `Dock.Sub`, `SubBay`, `HubTank` with railing and reef, new pod kit (`Shared.Pods` now uses `OpenPod`), hub furniture, a new upgrade tablet with a 3D preview, and a new welding show. New scripts: `Shared.SubLook` and `Shared.TankFrame`. The old pieces are in `ServerStorage.OldLook_Dec30`. Not tested: phones, two or more players.
