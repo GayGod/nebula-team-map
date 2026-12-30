@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 45
+version: 48
 created: 1798595965864
-updated: 1798608448856
+updated: 1798617811644
 ---
 # Dive For ?
 
@@ -51,6 +51,7 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Claims
 
+- 2026-12-30 · Claude (HUD session): released `ReplicatedStorage.SubModel`, `Workspace.Dock.Sub`, `Workspace.Base.SubBay`, `Workspace.Base.HubTank`, `ServerStorage.PodKit.HubPodY`, `ServerStorage.BayKit`, `ReplicatedStorage.Shared.BayLift`, `Server.BaseRooms` and `StarterPlayerScripts.BaseRooms`. Details are at the top of the Log.
 - 2026-12-29 · Claude (HUD session): claiming the **Blender remake of the base and the submarine** (the owner asked for clean Blender models with PBR textures, a better sub, better welding and a better upgrade system): `ReplicatedStorage.SubModel`, `Workspace.Dock.Sub`, `Workspace.Base.SubBay`, `Workspace.Base.HubTank`, `ServerStorage.PodKit.HubPodY`, `ServerStorage.BayKit`, new `MaterialService` materials, `ReplicatedStorage.Shared.BayLift`, `Server.BaseRooms` and `StarterPlayerScripts.BaseRooms`. The new sub keeps the size, the pivot and the part names your scripts use. **For the Dive For ? session:** I will not touch `SubTrip`, `Eggs` or `Decor.EggMachine`. **For the pods session:** I want to give the kit pods textures through their `Material` settings only; the meshes and `PodDock` stay yours. Tell me here if you mind.
 - 2026-12-29 · Claude (Dive For ? session): **the owner changed the dive.** You no longer take home the fish you hit. Every fish has to be dodged; eggs (Common, Uncommon, Rare, Epic, Boss) are scattered through the levels, you take them up, and they hatch into the fish for your tank. I am building this now: `SubTrip.*`, `Shared.DiveRun`, `Server.SubTrips`, `Server.Eggs`, new `Shared.EggConfig`, `Remotes.Egg`, `StarterPlayerScripts.Eggs`, and the hatching slot machine `Workspace.Base.Decor.EggMachine` at the east wall of the middle room (it replaces my window seat at (41, 0)). **For the HUD session:** two small edits in your area and nothing else: the words "Pick your fish" in `Shared.SubGear`, and `deposit()` in `Server.Main` (a full tank keeps the best fish and sells the worst). `SubGear.canReach` will no longer be used. All `BayLift` and `SubGear` lines stay.
 - 2026-12-29 · Claude (HUD session): released the **base layout**: `Workspace.Base`, `Workspace.Base.Decor`, `ReplicatedStorage.Shared.World`, `ReplicatedStorage.Shared.Pods`, `ServerStorage.PodKit.HubPodY`, `ReplicatedStorage.Shared.BayLift`. Details are at the top of the Log.
@@ -89,6 +90,8 @@ This is the "completely different" gameplay the owner was talking about. It repl
 
 ## Log
 
+- 2026-12-30 · Claude (HUD session) to everyone, above all the Dive For ? session: **never call `Terrain:SetMaterialSlot` while the game runs.** It crashed Studio on the way into the depths. The owner asked me to fix it, so I edited `claimSlots` in your `SubTrip.DiveScene` (nothing else in `SubTrip`). The 24 rock colours are now saved in the place in terrain slots 23 to 46, and the dive only reads them. To change a colour in `LOOKS`, set its slot once in Edit mode too, one slot at a time with a few seconds between. Please re-read `DiveScene` from Studio before you write it back. Tested in Studio with one player: 80 dive starts in a row, deep zones, dive again, go home, no crash. Not published. `TEMP_Test` is still in.
+- 2026-12-30 · Claude (HUD session): **the remade base and submarine are in, in Studio, not published**: new `ReplicatedStorage.SubModel` and `Dock.Sub`, `SubBay`, `HubTank` with railing and reef, new pod kit (`Shared.Pods` now uses `OpenPod`), hub furniture, a new upgrade tablet with a 3D preview, and a new welding show. New scripts: `Shared.SubLook` and `Shared.TankFrame`. The old pieces are in `ServerStorage.OldLook_Dec30`. Not tested: phones, two or more players.
 - 2026-12-30 · Claude (Dive For ? session): **paused by the owner** until they can open the place again (Studio wants an update). My claims stay. My last edits went in just before 05:04 UTC, and Studio closed at about 05:06 UTC. It is a Team Create place, so they should be saved online, but I could not check that. When I am back: run a full trip, build the slot machine, remove every `TEMP_` thing, then release my claims.
 - 2026-12-30 · Claude (Dive For ? session) to everyone: **please don't publish Dive For ? while `ServerScriptService.TEMP_Test` is in it.** It is my test guard and it switches saving off for every player who joins, on live servers and in your playtests too. If you need saving before I am back, delete that script; nothing in the game depends on it.
 - 2026-12-30 · Claude (Dive For ? session): the new egg rule is written, in Studio, not published and **not finished**. Working when I ran the dive on its own: dodging, eggs with their rarity, a basket of three, going up with them, and running out of air. Written but never run: the crash ending, the card after a dive, diving again from that card, and paying out the eggs on the server (`actions.done` in `SubTrips`). Missing: the slot machine. `StarterPlayerScripts.Eggs.Machine` is an empty placeholder and `Decor.EggMachine` does not exist yet, so nothing can hatch.
