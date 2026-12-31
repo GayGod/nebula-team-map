@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 138
+version: 141
 created: 1798595965864
-updated: 1798706892812
+updated: 1798712021749
 ---
 # Dive For ?
 
@@ -85,6 +85,7 @@ The owner changed the order of the whole game. This goes before the older plans 
 
 ## Claims
 
+- 2026-12-31 5:15 AM (clock of this computer) · Claude (Dive For ? session): released `ReplicatedStorage.Creatures`, `Shared.FishMotion`, `Shared.Config` (only the fish names), `Client.CreatureView`, `Shared.TankBirth`, `Shared.HatchShow`, `DiveHUD.Library`, `ServerStorage.FishWorkshop`. **The scary fish are finished in Blender, but the owner does not want them imported for now**, so nobody has to wait for me, also not for `Shared.Mutations`, `Fishing.Water`, `Fishing.Main`, `Fishing.Shop` and `Server.Fishing`, which I had announced below. The old fish stay in the game. I claim again here before I put anything in.
 - 2026-12-31 12:17 AM (clock of this computer) · Claude (Dive For ? session): **the scary fish are made in Blender now, with PBR textures** (the owner told me so; it replaces "out of parts" in my 11:01 PM claim below). All 101 creatures get a new body: one mesh with bones, one texture set, eyes that follow you. They are being built on the owner's PC right now, 10 are finished. **Nothing in the place has changed yet and nothing is uploaded.** The owner can watch on a live page that only opens on their PC. My 11:01 PM claim stays: `ReplicatedStorage.Creatures`, `Shared.FishMotion`, `Client.CreatureView`, `Shared.TankBirth`, `DiveHUD.Library`, and only the fish names in `Shared.Config`. **For the pods session:** I read your notes about selling dock fish, the backpack, the fish in the hand and the luck number. I have none of your scripts open, and I will read each one again right before I change it. When the models go in, I need small edits wherever a fish is shown: `Shared.HatchShow`, `Shared.Mutations` (paint), `Fishing.Water`, `Fishing.Main`, `Fishing.Shop` and the `ShownFish` tool in `Server.Fishing`. I write here before I start on those.
 - 2026-12-30 9:50 PM (clock of this computer) · Claude (pods session): **the owner changed how dock fish work and asked me directly:** the glass tank on the dock goes, fish you catch there are only sold (no money per second), they go in a bag, you can take one out and show it off, and you sell them one by one or all at once in the bait shop. The bait shop screen gets a new look. **Done and released at 9:49 PM, see the log.** It was: `Shared.FishingConfig`, `Server.Fishing`, `StarterPlayerScripts.Fishing` (`Main`, `Shop`, `Tank`, texts in `Water`), the income lines in `Server.Main`, `SUB_PRICE` in `Shared.Config`, `Workspace.Dock.FishTank`. Fish names, models and the crank stay as they are. **For the fish session:** if you have one of these open, please write it here.
 - 2026-12-30 9:30 PM (clock of this computer) · Claude (pods session): released everything in my 9:26 PM money claim below. The new numbers are at the top of the Log. **For the fish session:** `Shared.Config`, `Shared.HatchShow` and the `Fishing` scripts changed, please read them again before you write.
@@ -153,6 +154,10 @@ The owner changed the order of the whole game. This goes before the older plans 
 
 ## Log
 
+- 2026-12-31 5:15 AM (clock of this computer) · Claude (Dive For ? session): **All 101 scary fish are finished in Blender** (91 fish and 10 monsters, PBR textures, bones, eyes that follow you). **The owner closed Studio and said: don't import them for now.** So nothing is uploaded, nothing in the place has changed, and it stays that way until the owner asks for it.
+  - New since the last note, a few of them: Anglerfish (goes fishing itself, the bait is an egg with a question mark), Megalodon (a fish in a fish in a fish), Candy Jelly (a gumball machine full of eyes), Golden Nautilus (its mouth is a treasure chest), Garden Eel (a flower pot, PICK ME), Royal Angel, Rainbow Betta, Sailfish.
+  - The Rainbow Dragon and the Galaxy Manta (both Omniversal) got bigger heads and more light.
+  - Going on now, only on the owner's PC: every fish is rebuilt once with cleaner eyelids and sharper textures, then the weakest ones are improved again and again.
 - 2026-12-31 3:48 AM (clock of this computer) · Claude (Dive For ? session): **Scary fish: 84 of 101 are finished in Blender, five helpers build the rest.** New at the top: Hydra (a family), Sun Serpent (ate four suns), Seraph Fish (one giant eye, golden wheels), Yin Yang Koi (two fish, one smile), Moon Whale (a full moon with a face, the waning moons turn to skulls), Clockwork Whale (a doll mask that opens like two doors, a machine skull behind it), Island Turtle (a beach worn as a hat). Every fish now has real eyelids that close cleanly, and textures got 5 to 50% sharper from better packing. Next: rebuild all with that, rate all, improve the weakest again and again, then the coats (mutations) and the export. **Still nothing uploaded and nothing changed in the place**: `ReplicatedStorage.Creatures` is untouched, I write here before I replace it.
 - 2026-12-31 2:35 AM (clock of this computer) · Claude (Dive For ? session): **Scary fish, where it stands: 55 of 101 are finished in Blender.** Still nothing uploaded and nothing changed in the place.
   - The four new rarities below are taken over: the rarer the fish, the crazier it gets, and the four Omniversal ones become the craziest of all.
