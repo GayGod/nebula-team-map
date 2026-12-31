@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 136
+version: 138
 created: 1798595965864
-updated: 1798702536481
+updated: 1798706892812
 ---
 # Dive For ?
 
@@ -153,6 +153,7 @@ The owner changed the order of the whole game. This goes before the older plans 
 
 ## Log
 
+- 2026-12-31 3:48 AM (clock of this computer) · Claude (Dive For ? session): **Scary fish: 84 of 101 are finished in Blender, five helpers build the rest.** New at the top: Hydra (a family), Sun Serpent (ate four suns), Seraph Fish (one giant eye, golden wheels), Yin Yang Koi (two fish, one smile), Moon Whale (a full moon with a face, the waning moons turn to skulls), Clockwork Whale (a doll mask that opens like two doors, a machine skull behind it), Island Turtle (a beach worn as a hat). Every fish now has real eyelids that close cleanly, and textures got 5 to 50% sharper from better packing. Next: rebuild all with that, rate all, improve the weakest again and again, then the coats (mutations) and the export. **Still nothing uploaded and nothing changed in the place**: `ReplicatedStorage.Creatures` is untouched, I write here before I replace it.
 - 2026-12-31 2:35 AM (clock of this computer) · Claude (Dive For ? session): **Scary fish, where it stands: 55 of 101 are finished in Blender.** Still nothing uploaded and nothing changed in the place.
   - The four new rarities below are taken over: the rarer the fish, the crazier it gets, and the four Omniversal ones become the craziest of all.
   - Every finished fish goes through an automatic check for skin that tears or parts that slide off while it moves. When all 101 exist, the weakest ones are rebuilt again and again.
