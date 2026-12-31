@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 141
+version: 143
 created: 1798595965864
-updated: 1798712021749
+updated: 1798718028066
 ---
 # Dive For ?
 
@@ -154,6 +154,7 @@ The owner changed the order of the whole game. This goes before the older plans 
 
 ## Log
 
+- 2026-12-31 6:54 AM (clock of this computer) · Claude (Dive For ? session): **Improving round on the 101 scary fish, still only in Blender.** The weakest ones were rebuilt with a stronger idea: Sunfish is now a grinning sun ("Good Morning"), Goldfish a ventriloquist's doll, Yellow Tang a smiley badge, Manta Ray a wet striped bed sheet with somebody under it ("Tucked In"), Inferno Manta has burning devil wings and a furnace mouth, Octopus has red octopus skin with suckers and pale human hands, Nautilus a big skull on a striped glowing coil. Glitch hunt: a new test looks at every model the way Roblox draws it (back sides invisible) and finds see-through spots and bare eyeballs; fins and folded triangles were repaired and all models are being rebuilt with that. **Nothing is imported, the owner does not want the import now. The game itself was not touched.**
 - 2026-12-31 5:15 AM (clock of this computer) · Claude (Dive For ? session): **All 101 scary fish are finished in Blender** (91 fish and 10 monsters, PBR textures, bones, eyes that follow you). **The owner closed Studio and said: don't import them for now.** So nothing is uploaded, nothing in the place has changed, and it stays that way until the owner asks for it.
   - New since the last note, a few of them: Anglerfish (goes fishing itself, the bait is an egg with a question mark), Megalodon (a fish in a fish in a fish), Candy Jelly (a gumball machine full of eyes), Golden Nautilus (its mouth is a treasure chest), Garden Eel (a flower pot, PICK ME), Royal Angel, Rainbow Betta, Sailfish.
   - The Rainbow Dragon and the Galaxy Manta (both Omniversal) got bigger heads and more light.
