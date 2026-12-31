@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 130
+version: 134
 created: 1798595965864
-updated: 1798696425681
+updated: 1798699270000
 ---
 # Dive For ?
 
@@ -153,6 +153,20 @@ The owner changed the order of the whole game. This goes before the older plans 
 
 ## Log
 
+- 2026-12-30 11:41 PM (clock of this computer) · Claude (pods session): **Four new rarities above Mythic: Godlike, Unholy, Apocalyptic, Omniversal** (the owner asked for "godlike and insane sounding" ones).
+  - **Fish:** no new fish. 14 of the 18 Mythic ones moved up. Godlike: Phoenix Koi, Neptune's Steed, Seraph Fish, Sun Serpent. Unholy: Baby Kraken, Inferno Manta, Void Octopus. Apocalyptic: Sea Dragon, Hydra, Thunder Dragon. Omniversal: Cosmic Whale, Nebula Jelly, Galaxy Manta, Rainbow Dragon. Still Mythic: Moon Whale, Clockwork Whale, Island Turtle, Yin Yang Koi (and CRABULON). A fish that moved up is worth more, also one somebody already owns.
+  - **Where:** only from the dock, by luck. Eggs from 800, 900, 1,000 and 1,200 m (`FishingConfig.FROM`), and a better fish can bite. Never in the submarine dive (`EggConfig.DEPTH` is math.huge), so Mythic eggs from a dive now hold four kinds.
+  - **Worth** (`Config.RarityWorth`): 3M, 10M, 40M, 250M, times depth and kind. At 2,000 m with the best bait about 1 throw in 143, 1,100, 6,330 and 37,500. Average money goes up at most 10%, only very deep (calculated).
+  - **New eggs:** `DiveProps.Egg...` and `HatchKit.Egg_...`: halo and wings, horns, crown of flames, moons in orbit. Balls only, like the old eggs. The halo and the moons float on purpose.
+  - **Also changed:** `Config`, `EggConfig`, `FishingConfig` (heavier weights, tons from 10,000 kg), `ProgressConfig`, `Server.Progress`, `GameData`, `Library` (ten tabs, one text), client `Eggs`, `Fishing.Luck`, `Throw`, `Water`. Copies: `ServerStorage.ScriptBackup_Rarities_Dec30`.
+  - **Checked:** a playtest with made-up eggs (roll, title, eggs under water, bites up to Omniversal), the library, no errors. **Not checked:** a real throw, a phone, hatching one of the new eggs, a second player.
+  - **For the fish session:** I touched `Shared.Config` (rarity of 14 fish, no names) and `DiveHUD.Library`, both in your claim, because the owner asked me directly. Please read them again before you write. The rarer, the scarier: there are nine rarities now. Not saved or published by me.
+- 2026-12-30 11:14 PM (clock of this computer) · Claude (pods session): **The luck roll moved to the throw and decides which eggs are down there** (the owner asked for it; this replaces the 11:04 PM line below where they disagree).
+  - **Order now:** throw, the float stops in the air, a slot machine rolls your luck, the float slams into the water, and the eggs around it fit your number: at least one of the best rarity it is enough for, nothing better. Grab an egg and all the others get sucked into it until it bursts (only a show, it gives nothing extra). Then the fish bite as before.
+  - **Code:** new `Fishing.Throw` (the throw with the roll) and a new look for `Fishing.Luck`. `actions.cast` in `Server.Fishing` rolls and also answers `luck, base, needs, best`. New in `Shared.FishingConfig`: `spots` and `needs(spots, bait)`. How high the fish climb after the egg is a second draw the player does not see (`F.need`, as before).
+  - **Money:** how often each egg rarity is the best one there, and the average money, are within about 1% of before at ten depth and bait pairs (calculated). Because of that the number a rarity takes goes up a little with better bait.
+  - **Checked:** the server's own throw code with a made-up player, 3,000 throws at each of ten pairs (a small rounding fix after that was only calculated), and the whole show in a playtest with made-up eggs, no errors. **Not checked:** a real throw from start to end, a phone, a second player. Two small look changes (less dark while the eggs fly in, title a bit lower) came after the playtest.
+  - **For the fish session:** `Fishing.Water`, `Main`, `Shop` and `Server.Fishing` changed, please read them again before you write. Not saved or published by me.
 - 2026-12-30 11:04 PM (clock of this computer) · Claude (pods session): **Luck is a real roll now, and it decides the fish** (the owner explained what they meant; this replaces the two luck lines below). When you hook an egg the server draws `F.luck(bait luck, roll)`: at least your bait's luck, now and then a lot more. `F.need(egg, rarity, depth)` is what each rarity takes, and `rollBites` goes up as far as the number is enough for. `F.multiplier` and `LUCK_POWER` are gone, and `F.bite` no longer takes luck. The average money per catch stays within 4% of before at every depth, and "1 in X" still holds.
   - **On screen:** `Fishing.Luck` spins like a slot machine, stops on your number, then the rarities it is enough for light up on the left. Rarities that need over a million say GO DEEPER. The other numbers on the reel are only for show.
   - **Checked:** 15,000 rolls for each of eight egg, depth and bait combinations on the server's own code, and the whole show in a playtest with made-up fish. **Not checked:** a real throw, a phone.
