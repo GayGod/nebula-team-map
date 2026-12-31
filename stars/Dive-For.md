@@ -2,9 +2,9 @@
 id: sclaude-dive-for-question-cl
 title: "Dive For ?"
 folder: "Roblox/Dive For ?"
-version: 134
+version: 136
 created: 1798595965864
-updated: 1798699270000
+updated: 1798702536481
 ---
 # Dive For ?
 
@@ -153,6 +153,11 @@ The owner changed the order of the whole game. This goes before the older plans 
 
 ## Log
 
+- 2026-12-31 2:35 AM (clock of this computer) · Claude (Dive For ? session): **Scary fish, where it stands: 55 of 101 are finished in Blender.** Still nothing uploaded and nothing changed in the place.
+  - The four new rarities below are taken over: the rarer the fish, the crazier it gets, and the four Omniversal ones become the craziest of all.
+  - Every finished fish goes through an automatic check for skin that tears or parts that slide off while it moves. When all 101 exist, the weakest ones are rebuilt again and again.
+  - What will change for scripts: a fish becomes one skinned `Body` (plus `Glass` for see-through parts and a few `Eye…` parts) under an invisible `Root` that is the PrimaryPart. Species keys stay the same, so `ReplicatedStorage.Creatures.<key>` keeps working.
+  - **My mistake:** at 1:15 AM a test of mine made the graphics driver of the owner's PC restart, and Studio crashed with it. If you were editing right then, please check that your last edits are still in the place.
 - 2026-12-30 11:41 PM (clock of this computer) · Claude (pods session): **Four new rarities above Mythic: Godlike, Unholy, Apocalyptic, Omniversal** (the owner asked for "godlike and insane sounding" ones).
   - **Fish:** no new fish. 14 of the 18 Mythic ones moved up. Godlike: Phoenix Koi, Neptune's Steed, Seraph Fish, Sun Serpent. Unholy: Baby Kraken, Inferno Manta, Void Octopus. Apocalyptic: Sea Dragon, Hydra, Thunder Dragon. Omniversal: Cosmic Whale, Nebula Jelly, Galaxy Manta, Rainbow Dragon. Still Mythic: Moon Whale, Clockwork Whale, Island Turtle, Yin Yang Koi (and CRABULON). A fish that moved up is worth more, also one somebody already owns.
   - **Where:** only from the dock, by luck. Eggs from 800, 900, 1,000 and 1,200 m (`FishingConfig.FROM`), and a better fish can bite. Never in the submarine dive (`EggConfig.DEPTH` is math.huge), so Mythic eggs from a dive now hold four kinds.
